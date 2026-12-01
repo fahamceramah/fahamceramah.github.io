@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FahamCeramah — Perpustakaan Ilmu & Ringkasan Kuliah Hadis Dr. MAZA</title>
+  <title>FahamCeramah — Perpustakaan Ilmu & Ringkasan Kuliah Tafsir & Hadis</title>
   <meta name="description" content="Ringkasan bertulis komprehensif kuliah pengajian agama Islam Bahasa Melayu. Mesra mudah alih dan boleh diakses untuk golongan pekak dan sukar mendengar.">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/accessibility.css">
@@ -32,28 +32,41 @@
   <main id="main-content">
     <section class="hero-section">
       <div class="container">
-        <div style="display: flex; gap: var(--space-xs); align-items: center; margin-bottom: var(--space-xs);">
-          <span class="siri-badge">Pengajian Kitab</span>
-          <span style="font-size: var(--font-xs); color: var(--text-soft);">Masjid Alwi, Kangar, Perlis</span>
+        <!-- Collection Switcher -->
+        <div class="collection-switcher" role="tablist" aria-label="Pilih Koleksi Pengajian">
+          <button type="button" class="collection-pill active" role="tab" aria-selected="true" data-series="firanda">
+            📖 Tafsir Juz Amma — Dr. Firanda Andirja
+          </button>
+          <button type="button" class="collection-pill" role="tab" aria-selected="false" data-series="maza">
+            📚 Bulughul Maram — Dr. MAZA
+          </button>
+          <button type="button" class="collection-pill" role="tab" aria-selected="false" data-series="all">
+            🌐 Semua Koleksi
+          </button>
         </div>
-        <h1>Syarah Bulughul Maram</h1>
-        <p class="hero-subtitle">
-          Ringkasan bertulis komprehensif kuliah hadis ahkam oleh <strong>SS Dato' Dr. Mohd Asri Zainul Abidin (Dr. MAZA)</strong>.
+
+        <div style="display: flex; gap: var(--space-xs); align-items: center; margin-bottom: var(--space-xs);">
+          <span class="siri-badge" id="hero-badge">Pengajian Tafsir Al-Quran</span>
+          <span style="font-size: var(--font-xs); color: var(--text-soft);" id="hero-location">Juzuk 30 • Bacaan Mendalam &gt; 5 Minit</span>
+        </div>
+        <h1 id="hero-title">Tafsir Juz Amma</h1>
+        <p class="hero-subtitle" id="hero-subtitle">
+          Ringkasan bertulis mendalam (&gt;5 minit bacaan) kuliah Tafsir Juzuk 30 dalam Bahasa Melayu oleh <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong>
           Diformat khusus untuk memudahkan pembacaan golongan pekak, sukar mendengar, dan rujukan pencinta ilmu.
         </p>
 
         <div class="stat-pills" aria-label="Statistik Kandungan">
           <div class="stat-pill">
-            <span>📚 Siri Kitab:</span>
-            <strong id="stat-total-videos">100 Kuliah</strong>
+            <span>📚 Siri Kuliah:</span>
+            <strong id="stat-total-videos">26 Kuliah</strong>
           </div>
           <div class="stat-pill">
             <span>⏱ Jumlah Rekod:</span>
-            <strong id="stat-total-hours">~127 Jam</strong>
+            <strong id="stat-total-hours">~19 Jam</strong>
           </div>
           <div class="stat-pill">
             <span>📜 Dalil Disemak:</span>
-            <strong id="stat-total-hadith">Hadis & Al-Quran</strong>
+            <strong id="stat-total-hadith">Al-Quran & Hadis</strong>
           </div>
           <div class="stat-pill">
             <span>♿ Kebolehcapaian:</span>
@@ -63,12 +76,12 @@
 
         <!-- Search Bar -->
         <div class="search-wrapper" role="search">
-          <label for="search-input" class="sr-only">Cari topik, dalil, atau hukum dalam ceramah</label>
+          <label for="search-input" class="sr-only">Cari topik, surah, dalil, atau hukum dalam ceramah</label>
           <input
             type="search"
             id="search-input"
             class="search-input"
-            placeholder="Cari topik (contoh: air dua kolah, anjing, air laut, bangkai, emas)..."
+            placeholder="Cari surah atau topik (contoh: An-Naba, An-Nazi'at, Abasa, Al-Fajr, Al-Qadr, hari kiamat)..."
             aria-label="Cari topik ceramah">
         </div>
       </div>
@@ -77,7 +90,7 @@
     <!-- Video Grid Section -->
     <section class="container" style="padding-top: var(--space-xl);">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); flex-wrap: wrap; gap: var(--space-xs);">
-        <h2>Senarai Siri Pengajian (Kitab Thaharah & Solat)</h2>
+        <h2 id="section-heading">Senarai Siri Tafsir Juz Amma (Juzuk 30)</h2>
         <span style="font-size: var(--font-sm); color: var(--text-muted);">Pilih mana-mana siri untuk membaca ringkasan penuh</span>
       </div>
 
@@ -91,10 +104,10 @@
       <div class="content-box">
         <h2>Prinsip Projek FahamCeramah</h2>
         <p>
-          Projek ini dibina sebagai wadah pemeliharaan ilmu agama dan instrumen kebolehcapaian (accessibility) bagi membolehkan masyarakat yang mengalami masalah pendengaran atau lebih gemar membaca untuk menelaah kuliah-kuliah agama Malaysia dengan tepat.
+          Projek ini dibina sebagai wadah pemeliharaan ilmu agama dan instrumen kebolehcapaian (accessibility) bagi membolehkan masyarakat yang mengalami masalah pendengaran atau lebih gemar membaca untuk menelaah kuliah-kuliah agama dalam Bahasa Melayu dengan tepat.
         </p>
-        <p>
-          <strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, matan hadis, dan huraian fiqh diekstrak secara setia daripada penyampaian SS Dr. MAZA dan kitab himpunan hadis hukum Al-Hafiz Ibn Hajar Al-Asqalani tanpa sebarang rekaan atau tokok tambah dalil.
+        <p id="about-integrity">
+          <strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, hadis sahih, dan huraian tafsir diekstrak secara setia daripada penyampaian Ustaz Dr. Firanda Andirja, Lc., M.A. serta kitab tafsir muktabar tanpa sebarang rekaan atau tokok tambah dalil.
         </p>
       </div>
     </section>
@@ -106,7 +119,7 @@
       <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: 1px solid var(--border-subtle);">
         <div>
           <p style="margin: 0; font-weight: 700; color: var(--text-main); font-size: var(--font-md);">📖 FahamCeramah</p>
-          <p style="margin: 4px 0 0 0; font-size: var(--font-xs); color: var(--text-muted);">Wadah Pengajian &amp; Ringkasan Kuliah Hadis Boleh Akses</p>
+          <p style="margin: 4px 0 0 0; font-size: var(--font-xs); color: var(--text-muted);">Wadah Pengajian &amp; Ringkasan Kuliah Tafsir &amp; Hadis Boleh Akses</p>
         </div>
         <div>
           <p style="margin: 0; font-size: var(--font-xs); color: var(--text-muted);">Inisiatif Aksesibiliti &amp; Perkongsian Ilmu Percuma</p>
@@ -118,8 +131,8 @@
         <p style="margin: 0 0 6px 0; font-weight: 600; color: var(--text-soft);">
           📌 <strong>Penafian &amp; Penghargaan:</strong>
         </p>
-        <p style="margin: 0;">
-          Semua rakaman video kuliah asal yang diringkaskan di laman ini adalah hasil usaha gigih dan komitmen berterusan pihak <strong>PROmediaTAJDID</strong>, <strong>Pejabat Mufti Negeri Perlis</strong>, dan seluruh barisan pasukan penerbitan yang bertungkus-lumus merakam serta menyiarkan kuliah pengajian ini secara istiqamah. FahamCeramah hanya menyediakan ringkasan bertulis, susunan dalil hadis, dan carian topik semata-mata untuk memudahkan rujukan serta memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan yang memerlukan bahan bacaan boleh akses (seperti rakan-rakan pekak dan sukar mendengar). Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha pihak penerbit asal.
+        <p style="margin: 0;" id="footer-disclaimer-text">
+          Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Tafsir Juz Amma yang diringkaskan di laman ini adalah milik <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> dan seluruh barisan pasukan penerbitan beliau (<strong>Firanda Andirja Official / Bekal Islam</strong>). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah Ustaz Dr. Firanda Andirja dan pasukan beliau.
         </p>
       </div>
     </div>

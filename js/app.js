@@ -1,5 +1,5 @@
 /**
- * FahamCeramah - Home Page Controller
+ * FahamCeramah - Home Page Controller (Multi-Collection Support)
  */
 document.addEventListener('DOMContentLoaded', async () => {
   const videoGrid = document.getElementById('video-grid');
@@ -7,31 +7,101 @@ document.addEventListener('DOMContentLoaded', async () => {
   const totalVideosEl = document.getElementById('stat-total-videos');
   const totalHoursEl = document.getElementById('stat-total-hours');
   const totalHadithEl = document.getElementById('stat-total-hadith');
+  const heroBadgeEl = document.getElementById('hero-badge');
+  const heroLocationEl = document.getElementById('hero-location');
+  const heroTitleEl = document.getElementById('hero-title');
+  const heroSubtitleEl = document.getElementById('hero-subtitle');
+  const sectionHeadingEl = document.getElementById('section-heading');
+  const aboutIntegrityEl = document.getElementById('about-integrity');
+  const footerDisclaimerEl = document.getElementById('footer-disclaimer-text');
+  const switcherBtns = document.querySelectorAll('.collection-pill');
 
   // Load Theme Preference
   const savedTheme = localStorage.getItem('fahamceramah_theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
-  // Load Stats
-  const stats = await API.getStats();
-  if (stats) {
-    if (totalVideosEl) totalVideosEl.textContent = `${stats.total_videos} Kuliah`;
-    if (totalHoursEl) totalHoursEl.textContent = `~${stats.total_duration_hours} Jam`;
-    if (totalHadithEl) totalHadithEl.textContent = `${stats.total_hadith_references} Hadis & Dalil`;
+  const SERIES_CONFIG = {
+    firanda: {
+      badge: 'Pengajian Tafsir Al-Quran',
+      location: 'Juzuk 30 • Bacaan Mendalam > 5 Minit',
+      title: 'Tafsir Juz Amma',
+      subtitle: 'Ringkasan bertulis mendalam (>5 minit bacaan) kuliah Tafsir Juzuk 30 dalam Bahasa Melayu oleh <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> Diformat khusus untuk memudahkan pembacaan golongan pekak, sukar mendengar, dan rujukan pencinta ilmu.',
+      placeholder: "Cari surah atau topik (contoh: An-Naba, An-Nazi'at, Abasa, Al-Fajr, Al-Qadr, hari kiamat)...",
+      heading: 'Senarai Siri Tafsir Juz Amma (Juzuk 30)',
+      dalilLabel: 'Bacaan > 5 Minit • Al-Quran & Hadis',
+      about: '<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, hadis sahih, dan huraian tafsir diekstrak secara setia daripada penyampaian Ustaz Dr. Firanda Andirja, Lc., M.A. serta kitab tafsir muktabar tanpa sebarang rekaan atau tokok tambah dalil.',
+      disclaimer: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Tafsir Juz Amma yang diringkaskan di laman ini adalah milik <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> dan seluruh barisan pasukan penerbitan beliau (<strong>Firanda Andirja Official / Bekal Islam</strong>). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah Ustaz Dr. Firanda Andirja dan pasukan beliau.'
+    },
+    maza: {
+      badge: 'Pengajian Kitab',
+      location: 'Masjid Alwi, Kangar, Perlis',
+      title: 'Syarah Bulughul Maram',
+      subtitle: 'Ringkasan bertulis komprehensif kuliah hadis ahkam oleh <strong>SS Dato\' Dr. Mohd Asri Zainul Abidin (Dr. MAZA)</strong>. Diformat khusus untuk memudahkan pembacaan golongan pekak, sukar mendengar, dan rujukan pencinta ilmu.',
+      placeholder: 'Cari topik (contoh: air dua kolah, anjing, air laut, bangkai, emas)...',
+      heading: 'Senarai Siri Pengajian (Kitab Thaharah & Solat)',
+      dalilLabel: 'Hadis & Al-Quran Disemak',
+      about: '<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, matan hadis, dan huraian fiqh diekstrak secara setia daripada penyampaian SS Dr. MAZA dan kitab himpunan hadis hukum Al-Hafiz Ibn Hajar Al-Asqalani tanpa sebarang rekaan atau tokok tambah dalil.',
+      disclaimer: 'Semua rakaman video kuliah asal yang diringkaskan di laman ini adalah hasil usaha gigih dan komitmen berterusan pihak <strong>PROmediaTAJDID</strong>, <strong>Pejabat Mufti Negeri Perlis</strong>, dan seluruh barisan pasukan penerbitan yang bertungkus-lumus merakam serta menyiarkan kuliah pengajian ini secara istiqamah. FahamCeramah hanya menyediakan ringkasan bertulis, susunan dalil hadis, dan carian topik semata-mata untuk memudahkan rujukan serta memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan yang memerlukan bahan bacaan boleh akses (seperti rakan-rakan pekak dan sukar mendengar). Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha pihak penerbit asal.'
+    },
+    all: {
+      badge: 'Perpustakaan Kuliah Islam',
+      location: 'Tafsir Juz Amma & Syarah Bulughul Maram',
+      title: 'Semua Koleksi Kuliah',
+      subtitle: 'Himpunan lengkap ringkasan bertulis kuliah <strong>Tafsir Juz Amma (Dr. Firanda Andirja)</strong> dan <strong>Syarah Bulughul Maram (Dr. MAZA)</strong> dalam Bahasa Melayu yang mesra aksesibiliti.',
+      placeholder: 'Cari mana-mana surah, hadis, atau topik fiqh merentasi semua koleksi...',
+      heading: 'Semua Siri Pengajian (Tafsir & Hadis)',
+      dalilLabel: 'Al-Quran & Hadis Sahih',
+      about: '<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, matan hadis, dan huraian ilmu diekstrak secara setia daripada penyampaian para asatizah dan kitab rujukan muktabar tanpa sebarang rekaan atau tokok tambah dalil.',
+      disclaimer: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal adalah milik penuh penceramah dan pasukan penerbitan masing-masing: <strong>Ustaz Dr. Firanda Andirja, Lc., M.A. &amp; pasukan beliau (Firanda Andirja Official / Bekal Islam)</strong> bagi siri Tafsir Juz Amma, serta <strong>PROmediaTAJDID &amp; Pejabat Mufti Negeri Perlis</strong> bagi siri Syarah Bulughul Maram. FahamCeramah hanya menyediakan ringkasan bertulis Bahasa Melayu untuk kemudahan rujukan dan kebolehcapaian ilmu.'
+    }
+  };
+
+  // Determine initial active series from URL query param (?series=firanda|maza|all)
+  const urlParams = new URLSearchParams(window.location.search);
+  let activeSeries = urlParams.get('series') || 'firanda';
+  if (!SERIES_CONFIG[activeSeries]) activeSeries = 'firanda';
+
+  let allVideos = [];
+
+  function isFirandaVideo(v) {
+    return (v.series_name || '').toLowerCase().includes('tafsir') ||
+           (v.speaker || '').toLowerCase().includes('firanda');
   }
 
-  // Load Videos
-  let allVideos = [];
-  async function loadVideos() {
-    videoGrid.innerHTML = `
-      <div style="grid-column: 1/-1; text-align: center; padding: 48px; color: var(--text-muted);">
-        <p>Sedang memuatkan senarai ceramah...</p>
-      </div>
-    `;
+  function getFilteredBySeries() {
+    if (activeSeries === 'firanda') return allVideos.filter(isFirandaVideo);
+    if (activeSeries === 'maza') return allVideos.filter(v => !isFirandaVideo(v));
+    return allVideos;
+  }
 
-    const data = await API.getVideos();
-    allVideos = data.videos || [];
-    renderVideos(allVideos);
+  function applySeriesUI() {
+    const cfg = SERIES_CONFIG[activeSeries];
+    if (heroBadgeEl) heroBadgeEl.textContent = cfg.badge;
+    if (heroLocationEl) heroLocationEl.textContent = cfg.location;
+    if (heroTitleEl) heroTitleEl.textContent = cfg.title;
+    if (heroSubtitleEl) heroSubtitleEl.innerHTML = cfg.subtitle;
+    if (sectionHeadingEl) sectionHeadingEl.textContent = cfg.heading;
+    if (aboutIntegrityEl) aboutIntegrityEl.innerHTML = cfg.about;
+    if (footerDisclaimerEl) footerDisclaimerEl.innerHTML = cfg.disclaimer;
+    if (searchInput) searchInput.placeholder = cfg.placeholder;
+
+    switcherBtns.forEach(btn => {
+      const isActive = btn.dataset.series === activeSeries;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    const scoped = getFilteredBySeries();
+    const totalHours = (scoped.reduce((acc, v) => acc + (v.duration_sec || 0), 0) / 3600).toFixed(1);
+    if (totalVideosEl) totalVideosEl.textContent = `${scoped.length} Kuliah`;
+    if (totalHoursEl) totalHoursEl.textContent = `~${totalHours} Jam`;
+    if (totalHadithEl) totalHadithEl.textContent = cfg.dalilLabel;
+
+    if (searchInput && searchInput.value.trim()) {
+      handleSearch(searchInput.value.trim());
+    } else {
+      renderVideos(scoped);
+    }
   }
 
   function renderVideos(videos) {
@@ -45,14 +115,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     videoGrid.innerHTML = videos.map(v => {
-      const durationMin = Math.round(v.duration_sec / 60);
-      const excerpt = v.summary_short ? v.summary_short.slice(0, 160) + '...' : 'Ringkasan komprehensif kuliah pengajian Bulughul Maram.';
+      const durationMin = Math.round((v.duration_sec || 0) / 60);
+      const excerpt = v.summary_short ? v.summary_short.slice(0, 165) + '...' : `Ringkasan komprehensif kuliah ${v.series_name}.`;
+      const isFiranda = isFirandaVideo(v);
+      const readBadge = v.reading_time_min
+        ? `<span class="reading-time-tag">📖 ~${v.reading_time_min} min bacaan</span>`
+        : '';
+      const seriesTag = activeSeries === 'all'
+        ? `${v.series_name} • Siri ${v.series_no}`
+        : `Siri ${v.series_no}`;
+
       return `
         <a href="ceramah.html?id=${encodeURIComponent(v.video_id)}" class="ceramah-card" aria-label="Buka ringkasan siri ${v.series_no}: ${v.short_title}">
           <div class="card-badge-row">
-            <span class="siri-badge">Siri ${v.series_no}</span>
+            <span class="siri-badge">${seriesTag}</span>
             <span class="duration-tag">${durationMin} minit</span>
           </div>
+          ${isFiranda && readBadge ? `<div style="margin-bottom: var(--space-xs);">${readBadge}</div>` : ''}
           <h3 class="card-title">${v.short_title}</h3>
           <p class="card-excerpt">${excerpt}</p>
           <div class="card-footer">
@@ -64,27 +143,55 @@ document.addEventListener('DOMContentLoaded', async () => {
     }).join('');
   }
 
+  async function handleSearch(q) {
+    const scoped = getFilteredBySeries();
+    if (!q) {
+      renderVideos(scoped);
+      return;
+    }
+    if (q.length >= 2) {
+      const ql = q.toLowerCase();
+      const res = await API.searchVideos(q);
+      const matchedIds = new Set((res.results || []).map(r => r.video_id));
+      const filtered = scoped.filter(v =>
+        matchedIds.has(v.video_id) ||
+        (v.title || '').toLowerCase().includes(ql) ||
+        (v.short_title || '').toLowerCase().includes(ql) ||
+        (v.book_section || '').toLowerCase().includes(ql)
+      );
+      renderVideos(filtered);
+    }
+  }
+
+  // Collection Switcher Events
+  switcherBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeSeries = btn.dataset.series;
+      const newUrl = new URL(window.location);
+      newUrl.searchParams.set('series', activeSeries);
+      window.history.replaceState({}, '', newUrl);
+      applySeriesUI();
+    });
+  });
+
   // Search Interaction (Debounced)
   let searchTimer;
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       clearTimeout(searchTimer);
       const q = e.target.value.trim();
-      if (!q) {
-        renderVideos(allVideos);
-        return;
-      }
-
-      searchTimer = setTimeout(async () => {
-        if (q.length >= 2) {
-          const res = await API.searchVideos(q);
-          const matchedIds = new Set((res.results || []).map(r => r.video_id));
-          const filtered = allVideos.filter(v => matchedIds.has(v.video_id) || v.title.toLowerCase().includes(q.toLowerCase()) || v.short_title.toLowerCase().includes(q.toLowerCase()));
-          renderVideos(filtered);
-        }
-      }, 200);
+      searchTimer = setTimeout(() => handleSearch(q), 200);
     });
   }
 
-  await loadVideos();
+  // Load Videos
+  videoGrid.innerHTML = `
+    <div style="grid-column: 1/-1; text-align: center; padding: 48px; color: var(--text-muted);">
+      <p>Sedang memuatkan senarai ceramah...</p>
+    </div>
+  `;
+
+  const data = await API.getVideos();
+  allVideos = data.videos || [];
+  applySeriesUI();
 });

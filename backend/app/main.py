@@ -97,11 +97,17 @@ def export_markdown(video_id: str):
     for term in video.get('terminology', []):
         md += f"- **{term['term']}** *({term['category']})*: {term['explanation']}\n"
 
-    md += """
+    is_firanda = "firanda" in (video.get("speaker", "") or "").lower() or "tafsir" in (video.get("series_name", "") or "").lower()
+    if is_firanda:
+        disclaimer_text = "Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu yang diringkaskan di sini adalah milik **Ustaz Dr. Firanda Andirja, Lc., M.A.** dan seluruh pasukan penerbitan beliau (**Firanda Andirja Official / Bekal Islam**). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu semata-mata untuk memudahkan capaian ilmu, rujukan pendidikan, serta manfaat golongan pekak dan sukar mendengar."
+    else:
+        disclaimer_text = "Semua rakaman video kuliah asal yang diringkaskan di sini adalah hasil usaha gigih dan dedikasi berterusan pihak **PROmediaTAJDID**, **Pejabat Mufti Negeri Perlis**, dan seluruh barisan pasukan penerbitan yang bertungkus-lumus merakam serta menyiarkan kuliah pengajian ini. FahamCeramah hanya menyediakan ringkasan bertulis semata-mata untuk memudahkan capaian ilmu, rujukan, serta manfaat mereka yang memerlukan."
+
+    md += f"""
 ---
 
 ## Penafian & Penghargaan
-Semua rakaman video kuliah asal yang diringkaskan di sini adalah hasil usaha gigih dan dedikasi berterusan pihak **PROmediaTAJDID**, **Pejabat Mufti Negeri Perlis**, dan seluruh barisan pasukan penerbitan yang bertungkus-lumus merakam serta menyiarkan kuliah pengajian ini. FahamCeramah hanya menyediakan ringkasan bertulis semata-mata untuk memudahkan capaian ilmu, rujukan, serta manfaat mereka yang memerlukan.
+{disclaimer_text}
 """
     return md
 

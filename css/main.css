@@ -341,6 +341,54 @@ a:hover {
   color: var(--accent-primary);
 }
 
+/* Collection / Series Switcher */
+.collection-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+.collection-pill {
+  appearance: none;
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  padding: 8px 16px;
+  min-height: var(--touch-target);
+  font-family: inherit;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.collection-pill:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background-color: var(--accent-light);
+}
+
+.collection-pill.active {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+}
+
+.reading-time-tag {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--accent-text);
+  background-color: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
 /* Footer */
 .site-footer {
   background-color: var(--bg-surface);

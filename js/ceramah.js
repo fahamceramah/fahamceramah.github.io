@@ -38,17 +38,65 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupBottomActions(v);
 });
 
+function isFirandaVideo(v) {
+  return (v.series_name || '').toLowerCase().includes('tafsir') ||
+         (v.speaker || '').toLowerCase().includes('firanda');
+}
+
+function getDisclaimerHtml(v) {
+  if (isFirandaVideo(v)) {
+    return `Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu yang diringkaskan di halaman ini adalah milik <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> dan seluruh barisan pasukan penerbitan beliau (<strong>Firanda Andirja Official / Bekal Islam</strong>). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu (bacaan mendalam melebihi 5 minit), susunan dalil Al-Quran dan hadis, serta navigasi topik semata-mata untuk tujuan rujukan pendidikan dan memudahkan capaian ilmu kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah Ustaz Dr. Firanda Andirja dan pasukan beliau.`;
+  }
+  return `Semua rakaman video kuliah asal yang diringkaskan di laman ini adalah hasil usaha gigih dan komitmen berterusan pihak <strong>PROmediaTAJDID</strong>, <strong>Pejabat Mufti Negeri Perlis</strong>, dan seluruh barisan pasukan penerbitan yang bertungkus-lumus merakam serta menyiarkan kuliah pengajian ini secara istiqamah. FahamCeramah hanya menyediakan ringkasan bertulis, susunan dalil hadis, dan carian topik semata-mata untuk memudahkan rujukan serta memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan yang memerlukan bahan bacaan boleh akses (seperti rakan-rakan pekak dan sukar mendengar). Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha pihak penerbit asal.`;
+}
+
+function getDisclaimerMarkdown(v) {
+  if (isFirandaVideo(v)) {
+    return `Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu yang diringkaskan di sini adalah milik **Ustaz Dr. Firanda Andirja, Lc., M.A.** dan seluruh pasukan penerbitan beliau (**Firanda Andirja Official / Bekal Islam**). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu semata-mata untuk memudahkan capaian ilmu, rujukan pendidikan, serta manfaat golongan pekak dan sukar mendengar.`;
+  }
+  return `Semua rakaman video kuliah asal yang diringkaskan di sini adalah hasil usaha gigih dan dedikasi berterusan pihak **PROmediaTAJDID**, **Pejabat Mufti Negeri Perlis**, dan seluruh barisan pasukan penerbitan yang bertungkus-lumus merakam serta menyiarkan kuliah pengajian ini. FahamCeramah hanya menyediakan ringkasan bertulis semata-mata untuk memudahkan capaian ilmu, rujukan, serta manfaat mereka yang memerlukan.`;
+}
+
 function renderCeramahPage(v) {
   const container = document.getElementById('ceramah-content');
-  const durationMin = Math.round(v.duration_sec / 60);
+  const durationMin = Math.round((v.duration_sec || 0) / 60);
+  const isFiranda = isFirandaVideo(v);
+  const seriesParam = isFiranda ? 'firanda' : 'maza';
+  const backUrl = `index.html?series=${seriesParam}`;
+
+  // Update footer disclaimer & back links dynamically
+  const footerDisclaimerEl = document.getElementById('footer-disclaimer-text');
+  if (footerDisclaimerEl) {
+    footerDisclaimerEl.innerHTML = getDisclaimerHtml(v);
+  }
+  const footerBackLink = document.getElementById('footer-back-link');
+  if (footerBackLink) {
+    footerBackLink.href = backUrl;
+  }
+
+  // Estimate reading time if not explicitly saved
+  const wordCount = v.word_count || ((v.summary.short || '') + ' ' + (v.summary.detailed || '')).split(/\s+/).filter(Boolean).length;
+  const readingMin = v.reading_time_min || Math.max(2, Math.ceil(wordCount / 200));
+
+  const sourceLine = isFiranda
+    ? `Kuliah asal Tafsir Juz Amma oleh <strong>${v.speaker}</strong>. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`
+    : `Kuliah asal dirakam di Masjid Alwi, Kangar, Perlis. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`;
+
+  const detailedHeading = isFiranda
+    ? `Huraian Tafsir & Tadabbur Mendalam (~${readingMin} Minit Bacaan)`
+    : `Huraian Terperinci & Perbahasan Fiqh`;
+
+  const shortHeading = isFiranda
+    ? `Ringkasan Eksekutif & Intipati Surah`
+    : `Ringkasan Eksekutif (2 Minit Bacaan)`;
 
   container.innerHTML = `
     <!-- Header & Metadata -->
     <header class="ceramah-header-meta">
       <nav class="ceramah-breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Utama</a>
+        <a href="${backUrl}">Utama</a>
         <span>›</span>
-        <span>Bulughul Maram</span>
+        <a href="${backUrl}">${v.series_name}</a>
         <span>›</span>
         <span>Siri ${v.series_no}</span>
       </nav>
@@ -57,13 +105,13 @@ function renderCeramahPage(v) {
         <span class="siri-badge">Siri ${v.series_no}</span>
         <span class="meta-badge">${v.book_section}</span>
         <span class="meta-badge">Durasi: ~${durationMin} minit</span>
+        ${isFiranda ? `<span class="reading-time-tag">📖 Anggaran Bacaan: ~${readingMin} minit (${wordCount.toLocaleString()} patah perkataan)</span>` : ''}
         <span class="meta-badge">Penceramah: ${v.speaker}</span>
       </div>
 
       <h1 id="ceramah-title">${v.title}</h1>
       <p style="color: var(--text-muted); font-size: var(--font-sm);">
-        Kuliah asal dirakam di Masjid Alwi, Kangar, Perlis. Sumber YouTube:
-        <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>
+        ${sourceLine}
       </p>
     </header>
 
@@ -87,7 +135,7 @@ function renderCeramahPage(v) {
     <!-- Scrollable Tab Bar -->
     <div class="tab-nav-wrapper" role="tablist" aria-label="Bahagian Kandungan Kuliah">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-pantas">Ringkasan Pantas</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-penuh">Ringkasan Penuh</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-penuh">${isFiranda ? `Bacaan Penuh (~${readingMin} Min)` : 'Ringkasan Penuh'}</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-topik">Topik & Cap Masa (${v.topics.length})</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-dalil">Dalil & Hadis (${v.religious_references.length})</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-glosari">Glosari Istilah (${v.terminology.length})</button>
@@ -96,7 +144,7 @@ function renderCeramahPage(v) {
     <!-- TAB 1: Ringkasan Pantas -->
     <div id="tab-pantas" class="tab-pane active" role="tabpanel">
       <div class="content-box">
-        <h2>Ringkasan Eksekutif (2 Minit Bacaan)</h2>
+        <h2>${shortHeading}</h2>
         <div style="font-size: var(--font-base); line-height: 1.7; margin-bottom: var(--space-lg);">
           ${v.summary.short.split('\n\n').map(p => `<p>${p}</p>`).join('')}
         </div>
@@ -113,7 +161,7 @@ function renderCeramahPage(v) {
     <!-- TAB 2: Ringkasan Penuh -->
     <div id="tab-penuh" class="tab-pane" role="tabpanel">
       <div class="content-box">
-        <h2>Huraian Terperinci & Perbahasan Fiqh</h2>
+        <h2>${detailedHeading}</h2>
         <div style="font-size: var(--font-base); line-height: 1.8;">
           ${v.summary.detailed.split('\n\n').map(p => `<p>${p}</p>`).join('')}
         </div>
@@ -332,7 +380,7 @@ function downloadMarkdown(v) {
     md += `- **${term.term}** *(${term.category})*: ${term.explanation}\n`;
   });
 
-  md += `\n---\n\n## Penafian & Penghargaan\nSemua rakaman video kuliah asal yang diringkaskan di sini adalah hasil usaha gigih dan dedikasi berterusan pihak **PROmediaTAJDID**, **Pejabat Mufti Negeri Perlis**, dan seluruh barisan pasukan penerbitan yang bertungkus-lumus merakam serta menyiarkan kuliah pengajian ini. FahamCeramah hanya menyediakan ringkasan bertulis semata-mata untuk memudahkan capaian ilmu, rujukan, serta manfaat mereka yang memerlukan.\n`;
+  md += `\n---\n\n## Penafian & Penghargaan\n${getDisclaimerMarkdown(v)}\n`;
 
   const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
   const a = document.createElement('a');
