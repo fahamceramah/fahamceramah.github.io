@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FahamCeramah — Perpustakaan Ilmu & Ringkasan Kuliah Tafsir & Hadis</title>
   <meta name="description" content="Ringkasan bertulis komprehensif kuliah pengajian agama Islam Bahasa Melayu. Mesra mudah alih dan boleh diakses untuk golongan pekak dan sukar mendengar.">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/accessibility.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/main.css?v=20261202b">
+  <link rel="stylesheet" href="css/accessibility.css?v=20261202b">
+  <link rel="stylesheet" href="css/responsive.css?v=20261202b">
 </head>
 <body>
   <!-- Skip to Content for Keyboard and Screen Readers -->
@@ -21,30 +21,37 @@
         <span class="brand-badge">Aksesibiliti</span>
       </a>
       <nav class="header-nav" aria-label="Navigasi Utama">
-        <a href="index.html" class="nav-link active"><span>Koleksi</span> Siri</a>
+        <a href="index.html" class="nav-link active">Koleksi Siri</a>
         <a href="#glosari" class="nav-link" onclick="alert('Glosari istilah terdapat di dalam setiap halaman ceramah khusus.'); return false;">Glosari</a>
         <a href="#tentang" class="nav-link" onclick="document.getElementById('tentang').scrollIntoView({behavior: 'smooth'}); return false;">Tentang</a>
       </nav>
     </div>
   </header>
 
+  <!-- Collection Switcher Bar -->
+  <nav class="collection-bar" aria-label="Pilih Koleksi Pengajian">
+    <div class="container">
+      <div class="collection-tabs" role="tablist">
+        <a href="index.html?series=firanda" class="collection-tab active" role="tab" aria-selected="true" data-series="firanda">
+          <span>📖 Tafsir Juz Amma — Dr. Firanda Andirja</span>
+          <span class="collection-tab-count" id="count-firanda">26</span>
+        </a>
+        <a href="index.html?series=maza" class="collection-tab" role="tab" aria-selected="false" data-series="maza">
+          <span>📚 Bulughul Maram — Dr. MAZA</span>
+          <span class="collection-tab-count" id="count-maza">270</span>
+        </a>
+        <a href="index.html?series=all" class="collection-tab" role="tab" aria-selected="false" data-series="all">
+          <span>🌐 Semua Koleksi</span>
+          <span class="collection-tab-count" id="count-all">296</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
   <!-- Hero Section -->
   <main id="main-content">
     <section class="hero-section">
       <div class="container">
-        <!-- Collection Switcher -->
-        <div class="collection-switcher" role="tablist" aria-label="Pilih Koleksi Pengajian">
-          <button type="button" class="collection-pill active" role="tab" aria-selected="true" data-series="firanda">
-            📖 Tafsir Juz Amma — Dr. Firanda Andirja
-          </button>
-          <button type="button" class="collection-pill" role="tab" aria-selected="false" data-series="maza">
-            📚 Bulughul Maram — Dr. MAZA
-          </button>
-          <button type="button" class="collection-pill" role="tab" aria-selected="false" data-series="all">
-            🌐 Semua Koleksi
-          </button>
-        </div>
-
         <div style="display: flex; gap: var(--space-xs); align-items: center; margin-bottom: var(--space-xs);">
           <span class="siri-badge" id="hero-badge">Pengajian Tafsir Al-Quran</span>
           <span style="font-size: var(--font-xs); color: var(--text-soft);" id="hero-location">Juzuk 30 • Bacaan Mendalam &gt; 5 Minit</span>
@@ -138,7 +145,7 @@
     </div>
   </footer>
 
-  <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/api.js?v=20261202b"></script>
+  <script src="js/app.js?v=20261202b"></script>
 </body>
 </html>

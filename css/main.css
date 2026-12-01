@@ -193,6 +193,7 @@ a:hover {
   min-height: var(--touch-target);
   display: inline-flex;
   align-items: center;
+  gap: 5px;
 }
 
 .nav-link:hover, .nav-link.active {
@@ -341,51 +342,83 @@ a:hover {
   color: var(--accent-primary);
 }
 
-/* Collection / Series Switcher */
-.collection-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin-bottom: var(--space-lg);
+/* Collection / Series Navigation Bar */
+.collection-bar {
+  background-color: var(--bg-muted);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.collection-pill {
-  appearance: none;
+.collection-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 10px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.collection-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.collection-tab {
+  text-decoration: none;
   background-color: var(--bg-surface);
   color: var(--text-muted);
-  border: 1.5px solid var(--border-strong);
-  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   padding: 8px 16px;
   min-height: var(--touch-target);
   font-family: inherit;
   font-size: var(--font-sm);
   font-weight: 600;
-  cursor: pointer;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow-subtle);
+  transition: all 0.15s ease;
 }
 
-.collection-pill:hover {
+.collection-tab:hover {
   border-color: var(--accent-primary);
   color: var(--accent-primary);
   background-color: var(--accent-light);
 }
 
-.collection-pill.active {
+.collection-tab.active {
   background-color: var(--accent-primary);
   color: #ffffff;
   border-color: var(--accent-primary);
+  box-shadow: 0 2px 6px rgba(6, 95, 70, 0.22);
+}
+
+.collection-tab-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-muted);
+  color: var(--text-muted);
+}
+
+.collection-tab.active .collection-tab-count {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
 }
 
 .reading-time-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: var(--font-xs);
   font-weight: 600;
   color: var(--accent-text);
   background-color: var(--accent-light);
   border: 1px solid var(--accent-border);
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: var(--radius-full);
 }
 

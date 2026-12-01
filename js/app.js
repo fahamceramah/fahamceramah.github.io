@@ -14,7 +14,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   const sectionHeadingEl = document.getElementById('section-heading');
   const aboutIntegrityEl = document.getElementById('about-integrity');
   const footerDisclaimerEl = document.getElementById('footer-disclaimer-text');
-  const switcherBtns = document.querySelectorAll('.collection-pill');
+  const switcherBtns = document.querySelectorAll('.collection-tab');
+  const countFirandaEl = document.getElementById('count-firanda');
+  const countMazaEl = document.getElementById('count-maza');
+  const countAllEl = document.getElementById('count-all');
 
   // Load Theme Preference
   const savedTheme = localStorage.getItem('fahamceramah_theme') || 'light';
@@ -165,7 +168,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Collection Switcher Events
   switcherBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
       activeSeries = btn.dataset.series;
       const newUrl = new URL(window.location);
       newUrl.searchParams.set('series', activeSeries);
@@ -193,5 +197,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const data = await API.getVideos();
   allVideos = data.videos || [];
+  if (countFirandaEl) countFirandaEl.textContent = allVideos.filter(isFirandaVideo).length;
+  if (countMazaEl) countMazaEl.textContent = allVideos.filter(v => !isFirandaVideo(v)).length;
+  if (countAllEl) countAllEl.textContent = allVideos.length;
   applySeriesUI();
 });
