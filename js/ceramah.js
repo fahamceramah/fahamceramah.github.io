@@ -11,8 +11,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   const errorState = document.getElementById('error-state');
 
   // Load Saved Preferences (Theme & Font Scaling)
+  const darkModeBtn = document.getElementById('btn-dark-mode-toggle');
+  const darkModeIcon = document.getElementById('dark-mode-icon');
+  const darkModeLabel = document.getElementById('dark-mode-label');
+
+  function syncThemeUI(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('fahamceramah_theme', theme);
+    const isDark = theme === 'dark';
+    if (darkModeBtn) darkModeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    if (darkModeIcon) darkModeIcon.textContent = isDark ? '☀️' : '🌙';
+    if (darkModeLabel) darkModeLabel.textContent = isDark ? 'Terang' : 'Gelap';
+  }
+
   const savedTheme = localStorage.getItem('fahamceramah_theme') || 'light';
-  document.documentElement.setAttribute('data-theme', savedTheme);
+  syncThemeUI(savedTheme);
+
+  if (darkModeBtn) {
+    darkModeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      syncThemeUI(current === 'dark' ? 'light' : 'dark');
+    });
+  }
 
   const savedScale = localStorage.getItem('fahamceramah_font_scale') || '1';
   document.documentElement.style.setProperty('--text-scale', savedScale);
@@ -336,6 +356,13 @@ function setupBottomActions(v) {
       let next = themes[(idx + 1) % themes.length];
       localStorage.setItem('fahamceramah_theme', next);
       document.documentElement.setAttribute('data-theme', next);
+      const dmBtn = document.getElementById('btn-dark-mode-toggle');
+      const dmIcon = document.getElementById('dark-mode-icon');
+      const dmLabel = document.getElementById('dark-mode-label');
+      const isDark = next === 'dark';
+      if (dmBtn) dmBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      if (dmIcon) dmIcon.textContent = isDark ? '☀️' : '🌙';
+      if (dmLabel) dmLabel.textContent = isDark ? 'Terang' : 'Gelap';
     });
   }
 

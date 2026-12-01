@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ringkasan Ceramah — FahamCeramah</title>
   <meta name="description" content="Halaman bacaan khusus ringkasan komprehensif kuliah pengajian agama Bahasa Melayu di FahamCeramah.">
-  <link rel="stylesheet" href="css/main.css?v=20261202b">
-  <link rel="stylesheet" href="css/accessibility.css?v=20261202b">
-  <link rel="stylesheet" href="css/responsive.css?v=20261202b">
+  <link rel="stylesheet" href="css/main.css?v=20261202c">
+  <link rel="stylesheet" href="css/accessibility.css?v=20261202c">
+  <link rel="stylesheet" href="css/responsive.css?v=20261202c">
 </head>
 <body class="reading-page-body">
   <!-- Skip to Content -->
@@ -20,6 +20,10 @@
         <span>← 📖 FahamCeramah</span>
       </a>
       <div style="display: flex; align-items: center; gap: var(--space-xs);">
+        <button type="button" class="theme-toggle-btn" id="btn-dark-mode-toggle" aria-label="Tukar Mod Gelap atau Terang" aria-pressed="false">
+          <span id="dark-mode-icon">🌙</span>
+          <span id="dark-mode-label">Gelap</span>
+        </button>
         <button type="button" class="nav-link" id="btn-print-top" onclick="window.print()" title="Cetak atau Simpan PDF" style="background: none; border: 1px solid var(--border-subtle); cursor: pointer;">
           🖨️ <span style="margin-left: 4px;">Cetak / PDF</span>
         </button>
@@ -100,7 +104,7 @@
     }
   </style>
 
-  <script src="js/api.js?v=20261202b"></script>
-  <script src="js/ceramah.js?v=20261202b"></script>
+  <script src="js/api.js?v=20261202c"></script>
+  <script src="js/ceramah.js?v=20261202c"></script>
 </body>
 </html>

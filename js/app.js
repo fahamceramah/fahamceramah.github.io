@@ -19,9 +19,29 @@ document.addEventListener('DOMContentLoaded', async () => {
   const countMazaEl = document.getElementById('count-maza');
   const countAllEl = document.getElementById('count-all');
 
-  // Load Theme Preference
+  // Load Theme Preference & Dark Mode Toggle
+  const darkModeBtn = document.getElementById('btn-dark-mode-toggle');
+  const darkModeIcon = document.getElementById('dark-mode-icon');
+  const darkModeLabel = document.getElementById('dark-mode-label');
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('fahamceramah_theme', theme);
+    const isDark = theme === 'dark';
+    if (darkModeBtn) darkModeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    if (darkModeIcon) darkModeIcon.textContent = isDark ? '☀️' : '🌙';
+    if (darkModeLabel) darkModeLabel.textContent = isDark ? 'Terang' : 'Gelap';
+  }
+
   const savedTheme = localStorage.getItem('fahamceramah_theme') || 'light';
-  document.documentElement.setAttribute('data-theme', savedTheme);
+  applyTheme(savedTheme);
+
+  if (darkModeBtn) {
+    darkModeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  }
 
   const SERIES_CONFIG = {
     firanda: {
