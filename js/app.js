@@ -18,7 +18,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const countFirandaBaqarahEl = document.getElementById('count-firanda-baqarah');
   const countFirandaEl = document.getElementById('count-firanda');
   const countMazaEl = document.getElementById('count-maza');
-  const countAllEl = document.getElementById('count-all');
 
   // Load Theme Preference & Dark Mode Toggle
   const darkModeBtn = document.getElementById('btn-dark-mode-toggle');
@@ -77,21 +76,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       dalilLabel: 'Hadis & Al-Quran Disemak',
       about: '<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, matan hadis, dan huraian fiqh diekstrak secara setia daripada penyampaian SS Dr. MAZA dan kitab himpunan hadis hukum Al-Hafiz Ibn Hajar Al-Asqalani tanpa sebarang rekaan atau tokok tambah dalil.',
       disclaimer: 'Semua rakaman video kuliah asal yang diringkaskan di laman ini adalah hasil usaha gigih dan komitmen berterusan pihak <strong>PROmediaTAJDID</strong>, <strong>Pejabat Mufti Negeri Perlis</strong>, dan seluruh barisan pasukan penerbitan yang bertungkus-lumus merakam serta menyiarkan kuliah pengajian ini secara istiqamah. FahamCeramah hanya menyediakan ringkasan bertulis, susunan dalil hadis, dan carian topik semata-mata untuk memudahkan rujukan serta memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan yang memerlukan bahan bacaan boleh akses (seperti rakan-rakan pekak dan sukar mendengar). Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha pihak penerbit asal.'
-    },
-    all: {
-      badge: 'Perpustakaan Kuliah Islam',
-      location: 'Tafsir Juz Amma & Syarah Bulughul Maram',
-      title: 'Semua Koleksi Kuliah',
-      subtitle: 'Himpunan lengkap ringkasan bertulis kuliah <strong>Tafsir Juz Amma (Dr. Firanda Andirja)</strong> dan <strong>Syarah Bulughul Maram (Dr. MAZA)</strong> dalam Bahasa Melayu yang mesra aksesibiliti.',
-      placeholder: 'Cari mana-mana surah, hadis, atau topik fiqh merentasi semua koleksi...',
-      heading: 'Semua Siri Pengajian (Tafsir & Hadis)',
-      dalilLabel: 'Al-Quran & Hadis Sahih',
-      about: '<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, matan hadis, dan huraian ilmu diekstrak secara setia daripada penyampaian para asatizah dan kitab rujukan muktabar tanpa sebarang rekaan atau tokok tambah dalil.',
-      disclaimer: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal adalah milik penuh penceramah dan pasukan penerbitan masing-masing: <strong>Ustaz Dr. Firanda Andirja, Lc., M.A. &amp; pasukan beliau (Firanda Andirja Official / Bekal Islam)</strong> bagi siri Tafsir Juz Amma, serta <strong>PROmediaTAJDID &amp; Pejabat Mufti Negeri Perlis</strong> bagi siri Syarah Bulughul Maram. FahamCeramah hanya menyediakan ringkasan bertulis Bahasa Melayu untuk kemudahan rujukan dan kebolehcapaian ilmu.'
     }
   };
 
-  // Determine initial active series from URL query param (?series=firanda-baqarah|firanda|maza|all)
+  // Determine initial active series from URL query param (?series=firanda-baqarah|firanda|maza)
   const urlParams = new URLSearchParams(window.location.search);
   let activeSeries = urlParams.get('series') || 'firanda-baqarah';
   if (!SERIES_CONFIG[activeSeries]) activeSeries = 'firanda-baqarah';
@@ -241,6 +229,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (countFirandaBaqarahEl) countFirandaBaqarahEl.textContent = allVideos.filter(isFirandaBaqarahVideo).length;
   if (countFirandaEl) countFirandaEl.textContent = allVideos.filter(isFirandaJuzAmmaVideo).length;
   if (countMazaEl) countMazaEl.textContent = allVideos.filter(v => !isFirandaVideo(v)).length;
-  if (countAllEl) countAllEl.textContent = allVideos.length;
   applySeriesUI();
 });
