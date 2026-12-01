@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const aboutIntegrityEl = document.getElementById('about-integrity');
   const footerDisclaimerEl = document.getElementById('footer-disclaimer-text');
   const switcherBtns = document.querySelectorAll('.collection-tab');
+  const countFirandaBaqarahEl = document.getElementById('count-firanda-baqarah');
   const countFirandaEl = document.getElementById('count-firanda');
   const countMazaEl = document.getElementById('count-maza');
   const countAllEl = document.getElementById('count-all');
@@ -44,6 +45,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const SERIES_CONFIG = {
+    'firanda-baqarah': {
+      badge: 'Pengajian Tafsir Al-Quran',
+      location: 'Juzuk 1, 2 & 3 • Bacaan Mendalam > 5 Minit',
+      title: 'Tafsir Al-Fatihah, Al-Baqarah & Ayat Kursi',
+      subtitle: 'Ringkasan bertulis mendalam (>5 minit bacaan) kuliah Tafsir Surah Al-Fatihah, Surah Al-Baqarah (Juzuk 1, 2 & 3) dan Ayat Kursi dalam Bahasa Melayu oleh <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> Diformat khusus untuk memudahkan pembacaan golongan pekak, sukar mendengar, dan rujukan pencinta ilmu.',
+      placeholder: 'Cari ayat atau topik (contoh: Al-Fatihah, Ayat Kursi, puasa, kiblat, riba, Nabi Ibrahim, Bani Israel)...',
+      heading: 'Senarai Siri Tafsir Al-Fatihah, Al-Baqarah & Ayat Kursi',
+      dalilLabel: 'Bacaan > 5 Minit • Al-Quran & Hadis',
+      about: '<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, hadis sahih, dan huraian tafsir diekstrak secara setia daripada penyampaian Ustaz Dr. Firanda Andirja, Lc., M.A. serta kitab tafsir muktabar tanpa sebarang rekaan atau tokok tambah dalil.',
+      disclaimer: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Tafsir Al-Fatihah, Al-Baqarah dan Ayat Kursi yang diringkaskan di laman ini adalah milik <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> dan seluruh barisan pasukan penerbitan beliau (<strong>Firanda Andirja Official / Bekal Islam</strong>). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah Ustaz Dr. Firanda Andirja dan pasukan beliau.'
+    },
     firanda: {
       badge: 'Pengajian Tafsir Al-Quran',
       location: 'Juzuk 30 • Bacaan Mendalam > 5 Minit',
@@ -79,20 +91,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   };
 
-  // Determine initial active series from URL query param (?series=firanda|maza|all)
+  // Determine initial active series from URL query param (?series=firanda-baqarah|firanda|maza|all)
   const urlParams = new URLSearchParams(window.location.search);
-  let activeSeries = urlParams.get('series') || 'firanda';
-  if (!SERIES_CONFIG[activeSeries]) activeSeries = 'firanda';
+  let activeSeries = urlParams.get('series') || 'firanda-baqarah';
+  if (!SERIES_CONFIG[activeSeries]) activeSeries = 'firanda-baqarah';
 
   let allVideos = [];
 
+  function isFirandaBaqarahVideo(v) {
+    return (v.series_name || '') === 'Tafsir Al-Fatihah & Al-Baqarah';
+  }
+
+  function isFirandaJuzAmmaVideo(v) {
+    return (v.series_name || '') === 'Tafsir Juz Amma';
+  }
+
   function isFirandaVideo(v) {
-    return (v.series_name || '').toLowerCase().includes('tafsir') ||
+    return isFirandaBaqarahVideo(v) || isFirandaJuzAmmaVideo(v) ||
            (v.speaker || '').toLowerCase().includes('firanda');
   }
 
   function getFilteredBySeries() {
-    if (activeSeries === 'firanda') return allVideos.filter(isFirandaVideo);
+    if (activeSeries === 'firanda-baqarah') return allVideos.filter(isFirandaBaqarahVideo);
+    if (activeSeries === 'firanda') return allVideos.filter(isFirandaJuzAmmaVideo);
     if (activeSeries === 'maza') return allVideos.filter(v => !isFirandaVideo(v));
     return allVideos;
   }
@@ -217,7 +238,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const data = await API.getVideos();
   allVideos = data.videos || [];
-  if (countFirandaEl) countFirandaEl.textContent = allVideos.filter(isFirandaVideo).length;
+  if (countFirandaBaqarahEl) countFirandaBaqarahEl.textContent = allVideos.filter(isFirandaBaqarahVideo).length;
+  if (countFirandaEl) countFirandaEl.textContent = allVideos.filter(isFirandaJuzAmmaVideo).length;
   if (countMazaEl) countMazaEl.textContent = allVideos.filter(v => !isFirandaVideo(v)).length;
   if (countAllEl) countAllEl.textContent = allVideos.length;
   applySeriesUI();

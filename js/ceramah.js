@@ -81,7 +81,12 @@ function renderCeramahPage(v) {
   const container = document.getElementById('ceramah-content');
   const durationMin = Math.round((v.duration_sec || 0) / 60);
   const isFiranda = isFirandaVideo(v);
-  const seriesParam = isFiranda ? 'firanda' : 'maza';
+  let seriesParam = 'maza';
+  if ((v.series_name || '') === 'Tafsir Al-Fatihah & Al-Baqarah') {
+    seriesParam = 'firanda-baqarah';
+  } else if (isFiranda) {
+    seriesParam = 'firanda';
+  }
   const backUrl = `index.html?series=${seriesParam}`;
 
   // Update footer disclaimer & back links dynamically
@@ -99,7 +104,7 @@ function renderCeramahPage(v) {
   const readingMin = v.reading_time_min || Math.max(2, Math.ceil(wordCount / 200));
 
   const sourceLine = isFiranda
-    ? `Kuliah asal Tafsir Juz Amma oleh <strong>${v.speaker}</strong>. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`
+    ? `Kuliah asal ${v.series_name} oleh <strong>${v.speaker}</strong>. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`
     : `Kuliah asal dirakam di Masjid Alwi, Kangar, Perlis. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`;
 
   const detailedHeading = isFiranda
