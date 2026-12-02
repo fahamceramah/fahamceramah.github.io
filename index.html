@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FahamCeramah — Perpustakaan Ilmu & Ringkasan Kuliah Tafsir & Hadis</title>
   <meta name="description" content="Ringkasan bertulis komprehensif kuliah pengajian agama Islam Bahasa Melayu. Mesra mudah alih dan boleh diakses untuk golongan pekak dan sukar mendengar.">
-  <link rel="stylesheet" href="css/main.css?v=20261202g">
-  <link rel="stylesheet" href="css/accessibility.css?v=20261202g">
-  <link rel="stylesheet" href="css/responsive.css?v=20261202g">
+  <link rel="stylesheet" href="css/main.css?v=20261202h">
+  <link rel="stylesheet" href="css/accessibility.css?v=20261202h">
+  <link rel="stylesheet" href="css/responsive.css?v=20261202h">
 </head>
 <body>
   <!-- Skip to Content for Keyboard and Screen Readers -->
@@ -35,6 +35,20 @@
   <!-- Collection Switcher Bar -->
   <nav class="collection-bar" aria-label="Pilih Koleksi Pengajian">
     <div class="container">
+      <!-- Smartphone Single-Row Active Collection Trigger (opens Pocket Bottom Sheet) -->
+      <button type="button" class="mobile-collection-trigger" id="mobile-collection-trigger" aria-haspopup="dialog" aria-controls="collection-pocket-dialog">
+        <span class="mobile-trigger-info">
+          <span class="mobile-trigger-label">Koleksi Aktif</span>
+          <span class="mobile-trigger-title" id="mobile-active-title">Kitab Riyadush Shalihin</span>
+          <span class="mobile-trigger-sub" id="mobile-active-sub">Dr. Firanda Andirja</span>
+        </span>
+        <span class="mobile-trigger-right">
+          <span class="collection-tab-count" id="mobile-active-count">167</span>
+          <span class="mobile-trigger-cta">Tukar ▾</span>
+        </span>
+      </button>
+
+      <!-- Desktop & Tablet Responsive Pocket Grid -->
       <div class="collection-tabs" role="tablist">
         <a href="index.html?series=firanda-riyadush" class="collection-tab active" role="tab" aria-selected="true" data-series="firanda-riyadush">
           <span class="collection-tab-top">
@@ -171,7 +185,27 @@
     </div>
   </footer>
 
-  <script src="js/api.js?v=20261202f"></script>
-  <script src="js/app.js?v=20261202f"></script>
+  <!-- Smartphone / Scalable Pocket Collection Bottom Sheet -->
+  <dialog id="collection-pocket-dialog" class="pocket-dialog" aria-labelledby="pocket-dialog-title">
+    <div class="pocket-sheet">
+      <div class="pocket-handle" aria-hidden="true"></div>
+      <div class="pocket-header">
+        <div>
+          <h2 id="pocket-dialog-title" class="pocket-title">Pilih Koleksi Pengajian</h2>
+          <p class="pocket-subtitle" id="pocket-total-collections">4 Koleksi Tersedia</p>
+        </div>
+        <button type="button" class="pocket-close-btn" id="pocket-close-btn" aria-label="Tutup senarai koleksi">✕</button>
+      </div>
+      <div class="pocket-controls">
+        <label for="pocket-search-input" class="sr-only">Cari koleksi kitab atau penceramah</label>
+        <input type="search" id="pocket-search-input" class="pocket-search-input" placeholder="Cari kitab atau penceramah...">
+        <div class="pocket-filter-chips" id="pocket-filter-chips" role="group" aria-label="Tapis mengikut penceramah"></div>
+      </div>
+      <div class="pocket-list" id="pocket-collection-list" role="listbox" aria-label="Senarai Koleksi"></div>
+    </div>
+  </dialog>
+
+  <script src="js/api.js?v=20261202h"></script>
+  <script src="js/app.js?v=20261202h"></script>
 </body>
 </html>

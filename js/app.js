@@ -46,6 +46,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const SERIES_CONFIG = {
     'firanda-riyadush': {
+      shortLabel: 'Kitab Riyadush Shalihin',
+      speakerShort: 'Dr. Firanda Andirja',
       badge: 'Pengajian Syarah Hadis & Akhlak',
       location: 'Bahagian 1 & 2 (Bermula Bab 1) • Bacaan Mendalam > 5 Minit',
       title: 'Kitab Riyadush Shalihin (Imam An-Nawawi)',
@@ -57,6 +59,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       disclaimer: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Syarah Kitab Riyadush Shalihin yang diringkaskan di laman ini adalah milik <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> dan seluruh barisan pasukan penerbitan beliau (<strong>Firanda Andirja Official / Bekal Islam</strong>). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah Ustaz Dr. Firanda Andirja dan pasukan beliau.'
     },
     'firanda-baqarah': {
+      shortLabel: 'Al-Fatihah & Al-Baqarah',
+      speakerShort: 'Dr. Firanda Andirja',
       badge: 'Pengajian Tafsir Al-Quran',
       location: 'Juzuk 1, 2 & 3 • Bacaan Mendalam > 5 Minit',
       title: 'Tafsir Al-Fatihah, Al-Baqarah & Ayat Kursi',
@@ -68,6 +72,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       disclaimer: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Tafsir Al-Fatihah, Al-Baqarah dan Ayat Kursi yang diringkaskan di laman ini adalah milik <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> dan seluruh barisan pasukan penerbitan beliau (<strong>Firanda Andirja Official / Bekal Islam</strong>). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah Ustaz Dr. Firanda Andirja dan pasukan beliau.'
     },
     firanda: {
+      shortLabel: 'Tafsir Juz Amma',
+      speakerShort: 'Dr. Firanda Andirja',
       badge: 'Pengajian Tafsir Al-Quran',
       location: 'Juzuk 30 • Bacaan Mendalam > 5 Minit',
       title: 'Tafsir Juz Amma',
@@ -79,6 +85,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       disclaimer: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Tafsir Juz Amma yang diringkaskan di laman ini adalah milik <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> dan seluruh barisan pasukan penerbitan beliau (<strong>Firanda Andirja Official / Bekal Islam</strong>). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah Ustaz Dr. Firanda Andirja dan pasukan beliau.'
     },
     maza: {
+      shortLabel: 'Bulughul Maram',
+      speakerShort: 'SS Dr. MAZA',
       badge: 'Pengajian Kitab',
       location: 'Masjid Alwi, Kangar, Perlis',
       title: 'Syarah Bulughul Maram',
@@ -123,6 +131,126 @@ document.addEventListener('DOMContentLoaded', async () => {
     return allVideos;
   }
 
+  function getCountForSeries(key) {
+    if (key === 'firanda-riyadush') return allVideos.filter(isFirandaRiyadushVideo).length;
+    if (key === 'firanda-baqarah') return allVideos.filter(isFirandaBaqarahVideo).length;
+    if (key === 'firanda') return allVideos.filter(isFirandaJuzAmmaVideo).length;
+    if (key === 'maza') return allVideos.filter(v => !isFirandaVideo(v)).length;
+    return allVideos.length;
+  }
+
+  function selectSeries(seriesKey) {
+    if (!SERIES_CONFIG[seriesKey]) return;
+    activeSeries = seriesKey;
+    const newUrl = new URL(window.location);
+    newUrl.searchParams.set('series', activeSeries);
+    window.history.replaceState({}, '', newUrl);
+    applySeriesUI();
+  }
+
+  // Smartphone Active Trigger & Pocket Bottom Sheet Elements
+  const mobileTriggerBtn = document.getElementById('mobile-collection-trigger');
+  const mobileActiveTitleEl = document.getElementById('mobile-active-title');
+  const mobileActiveSubEl = document.getElementById('mobile-active-sub');
+  const mobileActiveCountEl = document.getElementById('mobile-active-count');
+  const pocketDialog = document.getElementById('collection-pocket-dialog');
+  const pocketCloseBtn = document.getElementById('pocket-close-btn');
+  const pocketSearchInput = document.getElementById('pocket-search-input');
+  const pocketFilterChipsEl = document.getElementById('pocket-filter-chips');
+  const pocketListEl = document.getElementById('pocket-collection-list');
+  const pocketTotalEl = document.getElementById('pocket-total-collections');
+  let pocketSpeakerFilter = 'all';
+
+  function renderPocketFilters() {
+    if (!pocketFilterChipsEl) return;
+    const speakers = ['all', ...new Set(Object.values(SERIES_CONFIG).map(c => c.speakerShort))];
+    pocketFilterChipsEl.innerHTML = speakers.map(sp => {
+      const label = sp === 'all' ? 'Semua Penceramah' : sp;
+      const isAct = pocketSpeakerFilter === sp;
+      return `<button type="button" class="pocket-chip${isAct ? ' active' : ''}" data-speaker="${sp}">${label}</button>`;
+    }).join('');
+
+    pocketFilterChipsEl.querySelectorAll('.pocket-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        pocketSpeakerFilter = chip.dataset.speaker;
+        renderPocketFilters();
+        renderPocketList();
+      });
+    });
+  }
+
+  function renderPocketList() {
+    if (!pocketListEl) return;
+    const q = (pocketSearchInput ? pocketSearchInput.value : '').trim().toLowerCase();
+    const entries = Object.entries(SERIES_CONFIG).filter(([, cfg]) => {
+      if (pocketSpeakerFilter !== 'all' && cfg.speakerShort !== pocketSpeakerFilter) return false;
+      if (!q) return true;
+      return (
+        cfg.shortLabel.toLowerCase().includes(q) ||
+        cfg.title.toLowerCase().includes(q) ||
+        cfg.speakerShort.toLowerCase().includes(q) ||
+        cfg.badge.toLowerCase().includes(q)
+      );
+    });
+
+    if (pocketTotalEl) {
+      pocketTotalEl.textContent = `${Object.keys(SERIES_CONFIG).length} Koleksi Tersedia`;
+    }
+
+    if (entries.length === 0) {
+      pocketListEl.innerHTML = `<p style="text-align:center; padding: 20px; color: var(--text-muted); margin: 0;">Tiada koleksi sepadan.</p>`;
+      return;
+    }
+
+    pocketListEl.innerHTML = entries.map(([key, cfg]) => {
+      const isActive = key === activeSeries;
+      const count = getCountForSeries(key);
+      return `
+        <button type="button" class="pocket-item${isActive ? ' active' : ''}" role="option" aria-selected="${isActive ? 'true' : 'false'}" data-series="${key}">
+          <span class="pocket-item-info">
+            <span class="pocket-item-title">${cfg.shortLabel}</span>
+            <span class="pocket-item-meta">${cfg.speakerShort} • ${cfg.badge}</span>
+          </span>
+          <span class="pocket-item-right">
+            <span class="collection-tab-count">${count}</span>
+            ${isActive ? '<span class="pocket-item-check" aria-hidden="true">✓</span>' : ''}
+          </span>
+        </button>
+      `;
+    }).join('');
+
+    pocketListEl.querySelectorAll('.pocket-item').forEach(item => {
+      item.addEventListener('click', () => {
+        selectSeries(item.dataset.series);
+        if (pocketDialog && pocketDialog.open) pocketDialog.close();
+      });
+    });
+  }
+
+  if (mobileTriggerBtn && pocketDialog) {
+    mobileTriggerBtn.addEventListener('click', () => {
+      if (pocketSearchInput) pocketSearchInput.value = '';
+      pocketSpeakerFilter = 'all';
+      renderPocketFilters();
+      renderPocketList();
+      pocketDialog.showModal();
+    });
+  }
+
+  if (pocketCloseBtn && pocketDialog) {
+    pocketCloseBtn.addEventListener('click', () => pocketDialog.close());
+  }
+
+  if (pocketDialog) {
+    pocketDialog.addEventListener('click', (e) => {
+      if (e.target === pocketDialog) pocketDialog.close();
+    });
+  }
+
+  if (pocketSearchInput) {
+    pocketSearchInput.addEventListener('input', () => renderPocketList());
+  }
+
   function applySeriesUI() {
     const cfg = SERIES_CONFIG[activeSeries];
     if (heroBadgeEl) heroBadgeEl.textContent = cfg.badge;
@@ -141,6 +269,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     const scoped = getFilteredBySeries();
+    if (mobileActiveTitleEl) mobileActiveTitleEl.textContent = cfg.shortLabel;
+    if (mobileActiveSubEl) mobileActiveSubEl.textContent = cfg.speakerShort;
+    if (mobileActiveCountEl) mobileActiveCountEl.textContent = scoped.length;
     const totalHours = (scoped.reduce((acc, v) => acc + (v.duration_sec || 0), 0) / 3600).toFixed(1);
     if (totalVideosEl) totalVideosEl.textContent = `${scoped.length} Kuliah`;
     if (totalHoursEl) totalHoursEl.textContent = `~${totalHours} Jam`;
@@ -216,11 +347,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   switcherBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      activeSeries = btn.dataset.series;
-      const newUrl = new URL(window.location);
-      newUrl.searchParams.set('series', activeSeries);
-      window.history.replaceState({}, '', newUrl);
-      applySeriesUI();
+      selectSeries(btn.dataset.series);
     });
   });
 

@@ -101,7 +101,10 @@
 }
 
 [data-theme="dark"] .siri-badge,
-[data-theme="dark"] .collection-tab.active {
+[data-theme="dark"] .collection-tab.active,
+[data-theme="dark"] .pocket-item.active,
+[data-theme="dark"] .pocket-chip.active,
+[data-theme="dark"] .mobile-trigger-cta {
   background-color: #047857;
   border-color: #059669;
   color: #ffffff;
