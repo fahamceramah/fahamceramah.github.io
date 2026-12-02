@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const aboutIntegrityEl = document.getElementById('about-integrity');
   const footerDisclaimerEl = document.getElementById('footer-disclaimer-text');
   const switcherBtns = document.querySelectorAll('.collection-tab');
+  const countFirandaRiyadushEl = document.getElementById('count-firanda-riyadush');
   const countFirandaBaqarahEl = document.getElementById('count-firanda-baqarah');
   const countFirandaEl = document.getElementById('count-firanda');
   const countMazaEl = document.getElementById('count-maza');
@@ -44,6 +45,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const SERIES_CONFIG = {
+    'firanda-riyadush': {
+      badge: 'Pengajian Syarah Hadis & Akhlak',
+      location: 'Bahagian 1 & 2 (Bermula Bab 1) • Bacaan Mendalam > 5 Minit',
+      title: 'Kitab Riyadush Shalihin (Imam An-Nawawi)',
+      subtitle: 'Ringkasan bertulis mendalam (>5 minit bacaan) kuliah Syarah Kitab Riyadush Shalihin bermula dari Bab 1 (Ikhlas & Niat), Taubat, Sabar, Akhlak Mulia hingga Adab Islam dalam Bahasa Melayu oleh <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> Diformat khusus untuk memudahkan pembacaan golongan pekak, sukar mendengar, dan rujukan pencinta ilmu.',
+      placeholder: 'Cari bab atau topik (contoh: ikhlas, niat, taubat, sabar, jujur, tawakal, ibu bapa, akhlak, adab makan)...',
+      heading: 'Senarai Siri Kitab Riyadush Shalihin (Bahagian 1 & 2)',
+      dalilLabel: 'Bacaan > 5 Minit • Al-Quran & Hadis',
+      about: '<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, hadis sahih, dan huraian syarah diekstrak secara setia daripada penyampaian Ustaz Dr. Firanda Andirja, Lc., M.A. serta kitab syarah Riyadush Shalihin muktabar tanpa sebarang rekaan atau tokok tambah dalil.',
+      disclaimer: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Syarah Kitab Riyadush Shalihin yang diringkaskan di laman ini adalah milik <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> dan seluruh barisan pasukan penerbitan beliau (<strong>Firanda Andirja Official / Bekal Islam</strong>). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah Ustaz Dr. Firanda Andirja dan pasukan beliau.'
+    },
     'firanda-baqarah': {
       badge: 'Pengajian Tafsir Al-Quran',
       location: 'Juzuk 1, 2 & 3 • Bacaan Mendalam > 5 Minit',
@@ -79,12 +91,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   };
 
-  // Determine initial active series from URL query param (?series=firanda-baqarah|firanda|maza)
+  // Determine initial active series from URL query param (?series=firanda-riyadush|firanda-baqarah|firanda|maza)
   const urlParams = new URLSearchParams(window.location.search);
-  let activeSeries = urlParams.get('series') || 'firanda-baqarah';
-  if (!SERIES_CONFIG[activeSeries]) activeSeries = 'firanda-baqarah';
+  let activeSeries = urlParams.get('series') || 'firanda-riyadush';
+  if (!SERIES_CONFIG[activeSeries]) activeSeries = 'firanda-riyadush';
 
   let allVideos = [];
+
+  function isFirandaRiyadushVideo(v) {
+    return (v.series_name || '') === 'Kitab Riyadush Shalihin';
+  }
 
   function isFirandaBaqarahVideo(v) {
     return (v.series_name || '') === 'Tafsir Al-Fatihah & Al-Baqarah';
@@ -95,11 +111,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function isFirandaVideo(v) {
-    return isFirandaBaqarahVideo(v) || isFirandaJuzAmmaVideo(v) ||
+    return isFirandaRiyadushVideo(v) || isFirandaBaqarahVideo(v) || isFirandaJuzAmmaVideo(v) ||
            (v.speaker || '').toLowerCase().includes('firanda');
   }
 
   function getFilteredBySeries() {
+    if (activeSeries === 'firanda-riyadush') return allVideos.filter(isFirandaRiyadushVideo);
     if (activeSeries === 'firanda-baqarah') return allVideos.filter(isFirandaBaqarahVideo);
     if (activeSeries === 'firanda') return allVideos.filter(isFirandaJuzAmmaVideo);
     if (activeSeries === 'maza') return allVideos.filter(v => !isFirandaVideo(v));
@@ -226,6 +243,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const data = await API.getVideos();
   allVideos = data.videos || [];
+  if (countFirandaRiyadushEl) countFirandaRiyadushEl.textContent = allVideos.filter(isFirandaRiyadushVideo).length;
   if (countFirandaBaqarahEl) countFirandaBaqarahEl.textContent = allVideos.filter(isFirandaBaqarahVideo).length;
   if (countFirandaEl) countFirandaEl.textContent = allVideos.filter(isFirandaJuzAmmaVideo).length;
   if (countMazaEl) countMazaEl.textContent = allVideos.filter(v => !isFirandaVideo(v)).length;

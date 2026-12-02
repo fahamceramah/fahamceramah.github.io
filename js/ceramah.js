@@ -81,8 +81,11 @@ function renderCeramahPage(v) {
   const container = document.getElementById('ceramah-content');
   const durationMin = Math.round((v.duration_sec || 0) / 60);
   const isFiranda = isFirandaVideo(v);
+  const isRiyadush = (v.series_name || '') === 'Kitab Riyadush Shalihin';
   let seriesParam = 'maza';
-  if ((v.series_name || '') === 'Tafsir Al-Fatihah & Al-Baqarah') {
+  if (isRiyadush) {
+    seriesParam = 'firanda-riyadush';
+  } else if ((v.series_name || '') === 'Tafsir Al-Fatihah & Al-Baqarah') {
     seriesParam = 'firanda-baqarah';
   } else if (isFiranda) {
     seriesParam = 'firanda';
@@ -107,13 +110,17 @@ function renderCeramahPage(v) {
     ? `Kuliah asal ${v.series_name} oleh <strong>${v.speaker}</strong>. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`
     : `Kuliah asal dirakam di Masjid Alwi, Kangar, Perlis. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`;
 
-  const detailedHeading = isFiranda
-    ? `Huraian Tafsir & Tadabbur Mendalam (~${readingMin} Minit Bacaan)`
-    : `Huraian Terperinci & Perbahasan Fiqh`;
+  const detailedHeading = isRiyadush
+    ? `Huraian Syarah Hadis & Tazkiyatun Nafs (~${readingMin} Minit Bacaan)`
+    : (isFiranda
+      ? `Huraian Tafsir & Tadabbur Mendalam (~${readingMin} Minit Bacaan)`
+      : `Huraian Terperinci & Perbahasan Fiqh`);
 
-  const shortHeading = isFiranda
-    ? `Ringkasan Eksekutif & Intipati Surah`
-    : `Ringkasan Eksekutif (2 Minit Bacaan)`;
+  const shortHeading = isRiyadush
+    ? `Ringkasan Eksekutif & Intipati Bab`
+    : (isFiranda
+      ? `Ringkasan Eksekutif & Intipati Surah`
+      : `Ringkasan Eksekutif (2 Minit Bacaan)`);
 
   container.innerHTML = `
     <!-- Header & Metadata -->
