@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "pathways": [
+    {
+      "id": "memahami-al-fatihah-awal-baqarah",
+      "title": "Memahami Surah Al-Fatihah & Awal Al-Baqarah",
+      "objective": "Memahami intipati Surah Al-Fatihah serta pembahagian golongan manusia (mukmin, kafir, munafik) pada awal Surah Al-Baqarah.",
+      "collections": ["Tafsir Al-Fatihah & Al-Baqarah"],
+      "lecture_ids": ["OLO_yylIhZU", "NYt-DVsxXl4", "YsckA5ZOqTQ", "FOEAisqfT70"]
+    },
+    {
+      "id": "pengenalan-riyadush-shalihin",
+      "title": "Pengenalan Kitab Riyadush Shalihin (Ikhlas & Taubat)",
+      "objective": "Membina asas tazkiyatun nafs melalui Bab 1 (Ikhlas & Niat) dan Bab 2 (Taubat) daripada syarah Kitab Riyadush Shalihin.",
+      "collections": ["Kitab Riyadush Shalihin"],
+      "lecture_ids": ["tEUrOm0PMpE", "38haYRdL0xw", "vnr25FKQ5PY", "xbni2DaVnsc", "zXcF3J2k5v0"]
+    },
+    {
+      "id": "pengenalan-bulughul-maram",
+      "title": "Pengenalan Syarah Bulughul Maram (Kitab Thaharah)",
+      "objective": "Memahami asas fiqh bersuci dan hukum air daripada hadis-hadis pembukaan Kitab Thaharah dalam Bulughul Maram.",
+      "collections": ["Bulughul Maram"],
+      "lecture_ids": ["sg2LSuC8ATQ", "n5Jx3LcYnHs", "SbcOgzRNbNM", "zje-FXQpKsg", "zvE1YX3eJXE"]
+    },
+    {
+      "id": "memahami-hari-akhirat",
+      "title": "Memahami Hari Akhirat melalui Tafsir Juz Amma",
+      "objective": "Menghayati peringatan Al-Quran mengenai hari kebangkitan dan akhirat melalui tafsir Surah An-Naba', An-Nazi'at, dan At-Takwir.",
+      "collections": ["Tafsir Juz Amma"],
+      "lecture_ids": ["1P3fZM9fF00", "aB6h4geeEws", "2u8xU4O4pVc", "xG5BuXzNXpg", "-6KxpBJMdAc"]
+    }
+  ]
+}

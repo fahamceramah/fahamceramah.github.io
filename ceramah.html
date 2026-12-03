@@ -5,13 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ringkasan Ceramah — FahamCeramah</title>
   <meta name="description" content="Halaman bacaan khusus ringkasan komprehensif kuliah pengajian agama Bahasa Melayu di FahamCeramah.">
-  <link rel="stylesheet" href="css/main.css?v=20261202h">
-  <link rel="stylesheet" href="css/accessibility.css?v=20261202h">
-  <link rel="stylesheet" href="css/responsive.css?v=20261202h">
+  <link rel="canonical" id="canonical-link" href="https://fahamceramah.github.io/ceramah.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="FahamCeramah">
+  <meta property="og:title" id="og-title" content="Ringkasan Ceramah — FahamCeramah">
+  <meta property="og:description" id="og-desc" content="Ringkasan bertulis kuliah pengajian agama Bahasa Melayu yang mesra akses.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#065f46">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/main.css?v=20261203f">
+  <link rel="stylesheet" href="css/accessibility.css?v=20261203f">
+  <link rel="stylesheet" href="css/responsive.css?v=20261203f">
 </head>
 <body class="reading-page-body">
   <!-- Skip to Content -->
   <a href="#ceramah-content" class="skip-link">Langkau terus ke teks bacaan ceramah</a>
+  <div id="a11y-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Header -->
   <header class="site-header">
@@ -20,16 +29,25 @@
         <span>← 📖 FahamCeramah</span>
       </a>
       <div style="display: flex; align-items: center; gap: var(--space-xs);">
+        <button type="button" class="theme-toggle-btn" id="btn-a11y-settings" aria-haspopup="dialog" aria-controls="a11y-settings-dialog" aria-label="Buka tetapan bacaan dan kebolehcapaian">
+          <span aria-hidden="true">⚙️</span>
+          <span class="hide-on-xs">Tetapan</span>
+        </button>
         <button type="button" class="theme-toggle-btn" id="btn-dark-mode-toggle" aria-label="Tukar Mod Gelap atau Terang" aria-pressed="false">
-          <span id="dark-mode-icon">🌙</span>
+          <span id="dark-mode-icon" aria-hidden="true">🌙</span>
           <span id="dark-mode-label">Gelap</span>
         </button>
-        <button type="button" class="nav-link" id="btn-print-top" onclick="window.print()" title="Cetak atau Simpan PDF" style="background: none; border: 1px solid var(--border-subtle); cursor: pointer;">
+        <button type="button" class="nav-link hide-on-xs" id="btn-print-top" onclick="window.print()" title="Cetak atau Simpan PDF" style="background: none; border: 1px solid var(--border-subtle); cursor: pointer;">
           🖨️ <span style="margin-left: 4px;">Cetak / PDF</span>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- Subtle Reading Progress Bar -->
+  <div class="reading-progress-bar no-print" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
 
   <!-- Main Container -->
   <main class="container" id="main-content" style="padding-top: var(--space-md);">
@@ -104,13 +122,69 @@
     </button>
   </aside>
 
+  <!-- Accessibility & Reading Settings Dialog -->
+  <dialog id="a11y-settings-dialog" class="a11y-dialog" aria-labelledby="a11y-dialog-title">
+    <div class="a11y-sheet">
+      <div class="pocket-header">
+        <div>
+          <h2 id="a11y-dialog-title" class="pocket-title">Tetapan Bacaan &amp; Aksesibiliti</h2>
+          <p class="pocket-subtitle">Disimpan secara automatik pada pelayar anda.</p>
+        </div>
+        <button type="button" class="pocket-close-btn" id="a11y-close-btn" aria-label="Tutup tetapan">✕</button>
+      </div>
+
+      <div class="a11y-group">
+        <span class="a11y-label">Tema Bacaan</span>
+        <div class="a11y-btn-row" role="group" aria-label="Pilih tema bacaan">
+          <button type="button" class="a11y-option-btn" data-pref-theme="light" aria-pressed="false">☀️ Terang</button>
+          <button type="button" class="a11y-option-btn" data-pref-theme="sepia" aria-pressed="false">📜 Sepia</button>
+          <button type="button" class="a11y-option-btn" data-pref-theme="dark" aria-pressed="false">🌙 Gelap</button>
+        </div>
+      </div>
+
+      <div class="a11y-group">
+        <span class="a11y-label">Saiz Teks</span>
+        <div class="a11y-btn-row" role="group" aria-label="Pilih saiz teks">
+          <button type="button" class="a11y-option-btn" data-pref-scale="0.9" aria-pressed="false">Kecil</button>
+          <button type="button" class="a11y-option-btn" data-pref-scale="1" aria-pressed="false">Normal</button>
+          <button type="button" class="a11y-option-btn" data-pref-scale="1.15" aria-pressed="false">Besar</button>
+          <button type="button" class="a11y-option-btn" data-pref-scale="1.3" aria-pressed="false">Sangat Besar</button>
+        </div>
+      </div>
+
+      <div class="a11y-group">
+        <span class="a11y-label">Jarak Baris</span>
+        <div class="a11y-btn-row" role="group" aria-label="Pilih jarak baris teks">
+          <button type="button" class="a11y-option-btn" data-pref-lh="1.65" aria-pressed="false">Rapat</button>
+          <button type="button" class="a11y-option-btn" data-pref-lh="1.82" aria-pressed="false">Selesa</button>
+          <button type="button" class="a11y-option-btn" data-pref-lh="2.05" aria-pressed="false">Luas</button>
+        </div>
+      </div>
+
+      <div class="a11y-group">
+        <label class="a11y-switch-row" for="a11y-reduce-motion">
+          <span>Kurangkan animasi &amp; pergerakan</span>
+          <input type="checkbox" id="a11y-reduce-motion">
+        </label>
+      </div>
+
+      <div class="a11y-footer">
+        <button type="button" class="filter-reset-btn" id="a11y-reset-btn">Tetapkan Semula Asal</button>
+      </div>
+    </div>
+  </dialog>
+
   <style>
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
   </style>
 
-  <script src="js/api.js?v=20261202f"></script>
-  <script src="js/ceramah.js?v=20261202f"></script>
+  <script src="js/preferences.js?v=20261203f"></script>
+  <script src="js/collections.js?v=20261203f"></script>
+  <script src="js/integrity.js?v=20261203f"></script>
+  <script src="js/learning.js?v=20261203f"></script>
+  <script src="js/api.js?v=20261203f"></script>
+  <script src="js/ceramah.js?v=20261203f"></script>
 </body>
 </html>

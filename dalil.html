@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terokai Dalil (Al-Quran &amp; Hadis) — FahamCeramah</title>
+  <meta name="description" content="Terokai rujukan ayat Al-Quran dan matan Hadis yang disebut dalam koleksi kuliah FahamCeramah berserta pautan terus ke kuliah berkaitan.">
+  <link rel="canonical" href="https://fahamceramah.github.io/dalil.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FahamCeramah">
+  <meta property="og:title" content="Terokai Dalil (Al-Quran &amp; Hadis) — FahamCeramah">
+  <meta property="og:description" content="Terokai rujukan ayat Al-Quran dan matan Hadis yang disebut secara eksplisit dalam kuliah pengajian FahamCeramah.">
+  <meta property="og:url" content="https://fahamceramah.github.io/dalil.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#065f46">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/main.css?v=20261203f">
+  <link rel="stylesheet" href="css/accessibility.css?v=20261203f">
+  <link rel="stylesheet" href="css/responsive.css?v=20261203f">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langkau ke kandungan utama</a>
+  <div id="a11y-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Kembali ke Laman Utama FahamCeramah">
+        <span>← 📖 FahamCeramah</span>
+        <span class="brand-badge">Terokai Dalil</span>
+      </a>
+      <nav class="header-nav" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Laman Utama</a>
+        <a href="dalil.html" class="nav-link active" aria-current="page">Terokai Dalil</a>
+        <button type="button" class="theme-toggle-btn" id="btn-a11y-settings" aria-haspopup="dialog" aria-controls="a11y-settings-dialog" aria-label="Buka tetapan bacaan dan kebolehcapaian">
+          <span aria-hidden="true">⚙️</span>
+          <span class="hide-on-xs">Tetapan</span>
+        </button>
+        <button type="button" class="theme-toggle-btn" id="btn-dark-mode-toggle" aria-label="Tukar Mod Gelap atau Terang" aria-pressed="false">
+          <span id="dark-mode-icon" aria-hidden="true">🌙</span>
+          <span id="dark-mode-label">Gelap</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section">
+      <div class="container">
+        <p class="hero-eyebrow">DALIL EXPLORER</p>
+        <h1 class="brand-hero-title">Terokai Dalil Al-Quran &amp; Hadis</h1>
+        <p class="hero-subtitle">
+          Setiap rujukan di bawah dipautkan secara langsung daripada kuliah yang menyebutnya — tanpa sebarang kesimpulan hukum automatik.
+        </p>
+
+        <div class="search-wrapper" role="search">
+          <label for="dalil-search-input" class="sr-only">Cari surah, ayat, matan hadis atau kitab</label>
+          <div class="search-input-group">
+            <input
+              type="search"
+              id="dalil-search-input"
+              class="search-input"
+              placeholder="Cari surah atau hadis (cth: Al-Baqarah 255, Al-Fatihah, Sahih al-Bukhari, niat, taubat)..."
+              autocomplete="off">
+            <button type="button" id="dalil-search-clear" class="search-clear-btn" hidden aria-label="Kosongkan carian">✕</button>
+          </div>
+
+          <div class="search-category-bar" role="group" aria-label="Jenis Dalil">
+            <button type="button" class="search-cat-btn active" data-dalil-type="quran" aria-pressed="true">📖 Al-Quran (<span id="count-dalil-quran">—</span>)</button>
+            <button type="button" class="search-cat-btn" data-dalil-type="hadith" aria-pressed="false">📜 Hadis (<span id="count-dalil-hadith">—</span>)</button>
+          </div>
+          <div class="search-scope-row">
+            <span id="dalil-status-text" class="search-status-text" aria-live="polite">Memuatkan indeks dalil...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section container" aria-label="Senarai Dalil">
+      <div id="dalil-results" class="dalil-explorer-list"></div>
+      <div id="dalil-load-more-wrap" style="text-align: center; margin-top: var(--space-lg);" hidden>
+        <button type="button" id="dalil-load-more-btn" class="collection-card-btn" style="max-width: 280px;">Muat Lagi Dalil</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-row">
+        <div>
+          <p class="footer-brand">📖 FahamCeramah — Jalan Menuju Syurga</p>
+          <p class="footer-tagline">Terokai Dalil berasaskan sumber kuliah sebenar — bukan platform fatwa.</p>
+        </div>
+        <div>
+          <a href="index.html" class="siri-badge" style="text-decoration: none;">← Kembali ke Laman Utama</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessibility & Reading Settings Dialog -->
+  <dialog id="a11y-settings-dialog" class="a11y-dialog" aria-labelledby="a11y-dialog-title">
+    <div class="a11y-sheet">
+      <div class="pocket-header">
+        <div>
+          <h2 id="a11y-dialog-title" class="pocket-title">Tetapan Bacaan &amp; Aksesibiliti</h2>
+          <p class="pocket-subtitle">Disimpan secara automatik pada pelayar anda.</p>
+        </div>
+        <button type="button" class="pocket-close-btn" id="a11y-close-btn" aria-label="Tutup tetapan">✕</button>
+      </div>
+      <div class="a11y-group">
+        <span class="a11y-label">Tema Bacaan</span>
+        <div class="a11y-btn-row" role="group" aria-label="Pilih tema bacaan">
+          <button type="button" class="a11y-option-btn" data-pref-theme="light" aria-pressed="false">☀️ Terang</button>
+          <button type="button" class="a11y-option-btn" data-pref-theme="sepia" aria-pressed="false">📜 Sepia</button>
+          <button type="button" class="a11y-option-btn" data-pref-theme="dark" aria-pressed="false">🌙 Gelap</button>
+        </div>
+      </div>
+      <div class="a11y-group">
+        <span class="a11y-label">Saiz Teks</span>
+        <div class="a11y-btn-row" role="group" aria-label="Pilih saiz teks">
+          <button type="button" class="a11y-option-btn" data-pref-scale="0.9" aria-pressed="false">Kecil</button>
+          <button type="button" class="a11y-option-btn" data-pref-scale="1" aria-pressed="false">Normal</button>
+          <button type="button" class="a11y-option-btn" data-pref-scale="1.15" aria-pressed="false">Besar</button>
+          <button type="button" class="a11y-option-btn" data-pref-scale="1.3" aria-pressed="false">Sangat Besar</button>
+        </div>
+      </div>
+      <div class="a11y-group">
+        <span class="a11y-label">Jarak Baris</span>
+        <div class="a11y-btn-row" role="group" aria-label="Pilih jarak baris teks">
+          <button type="button" class="a11y-option-btn" data-pref-lh="1.65" aria-pressed="false">Rapat</button>
+          <button type="button" class="a11y-option-btn" data-pref-lh="1.82" aria-pressed="false">Selesa</button>
+          <button type="button" class="a11y-option-btn" data-pref-lh="2.05" aria-pressed="false">Luas</button>
+        </div>
+      </div>
+      <div class="a11y-group">
+        <label class="a11y-switch-row" for="a11y-reduce-motion">
+          <span>Kurangkan animasi &amp; pergerakan</span>
+          <input type="checkbox" id="a11y-reduce-motion">
+        </label>
+      </div>
+      <div class="a11y-footer">
+        <button type="button" class="filter-reset-btn" id="a11y-reset-btn">Tetapkan Semula Asal</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/preferences.js?v=20261203f"></script>
+  <script src="js/dalil.js?v=20261203f"></script>
+</body>
+</html>

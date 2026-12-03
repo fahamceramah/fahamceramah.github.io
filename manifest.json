@@ -1,0 +1,12 @@
+{
+  "name": "FahamCeramah — Jalan Menuju Syurga",
+  "short_name": "FahamCeramah",
+  "description": "Perpustakaan ringkasan kuliah tafsir dan hadis Bahasa Melayu yang tersusun, boleh dicari dan mesra akses.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fcfbf9",
+  "theme_color": "#065f46",
+  "lang": "ms"
+}

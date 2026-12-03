@@ -3,29 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FahamCeramah — Perpustakaan Ilmu & Ringkasan Kuliah Tafsir & Hadis</title>
-  <meta name="description" content="Ringkasan bertulis komprehensif kuliah pengajian agama Islam Bahasa Melayu. Mesra mudah alih dan boleh diakses untuk golongan pekak dan sukar mendengar.">
-  <link rel="stylesheet" href="css/main.css?v=20261202h">
-  <link rel="stylesheet" href="css/accessibility.css?v=20261202h">
-  <link rel="stylesheet" href="css/responsive.css?v=20261202h">
+  <title>FahamCeramah — Jalan Menuju Syurga | Perpustakaan Ringkasan Kuliah Tafsir &amp; Hadis</title>
+  <meta name="description" content="Terokai ilmu Islam melalui bahan kuliah bertulis yang tersusun, boleh dicari dan mesra akses untuk golongan pekak, sukar mendengar dan pencinta ilmu.">
+  <link rel="canonical" href="https://fahamceramah.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FahamCeramah">
+  <meta property="og:title" content="FahamCeramah — Jalan Menuju Syurga">
+  <meta property="og:description" content="Terokai ilmu Islam melalui bahan kuliah bertulis yang tersusun, boleh dicari dan mesra akses.">
+  <meta property="og:url" content="https://fahamceramah.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#065f46">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/main.css?v=20261203f">
+  <link rel="stylesheet" href="css/accessibility.css?v=20261203f">
+  <link rel="stylesheet" href="css/responsive.css?v=20261203f">
 </head>
 <body>
   <!-- Skip to Content for Keyboard and Screen Readers -->
   <a href="#main-content" class="skip-link">Langkau ke kandungan utama</a>
+  <div id="a11y-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand-logo" aria-label="FahamCeramah Laman Utama">
         <span>📖 FahamCeramah</span>
-        <span class="brand-badge">Aksesibiliti</span>
+        <span class="brand-badge">Jalan Menuju Syurga</span>
       </a>
       <nav class="header-nav" aria-label="Navigasi Utama">
-        <a href="index.html" class="nav-link active">Koleksi Siri</a>
-        <a href="#glosari" class="nav-link" onclick="alert('Glosari istilah terdapat di dalam setiap halaman ceramah khusus.'); return false;">Glosari</a>
-        <a href="#tentang" class="nav-link" onclick="document.getElementById('tentang').scrollIntoView({behavior: 'smooth'}); return false;">Tentang</a>
+        <a href="#koleksi" class="nav-link active">Koleksi</a>
+        <a href="dalil.html" class="nav-link">Terokai Dalil</a>
+        <a href="#laluan-ilmu" class="nav-link">Laluan Ilmu</a>
+        <a href="#topik" class="nav-link">Topik</a>
+        <a href="#tentang" class="nav-link">Tentang</a>
+        <button type="button" class="theme-toggle-btn" id="btn-a11y-settings" aria-haspopup="dialog" aria-controls="a11y-settings-dialog" aria-label="Buka tetapan bacaan dan kebolehcapaian">
+          <span aria-hidden="true">⚙️</span>
+          <span class="hide-on-xs">Tetapan</span>
+        </button>
         <button type="button" class="theme-toggle-btn" id="btn-dark-mode-toggle" aria-label="Tukar Mod Gelap atau Terang" aria-pressed="false">
-          <span id="dark-mode-icon">🌙</span>
+          <span id="dark-mode-icon" aria-hidden="true">🌙</span>
           <span id="dark-mode-label">Gelap</span>
         </button>
       </nav>
@@ -43,38 +59,38 @@
           <span class="mobile-trigger-sub" id="mobile-active-sub">Dr. Firanda Andirja</span>
         </span>
         <span class="mobile-trigger-right">
-          <span class="collection-tab-count" id="mobile-active-count">167</span>
+          <span class="collection-tab-count" id="mobile-active-count">—</span>
           <span class="mobile-trigger-cta">Tukar ▾</span>
         </span>
       </button>
 
       <!-- Desktop & Tablet Responsive Pocket Grid -->
-      <div class="collection-tabs" role="tablist">
+      <div class="collection-tabs" role="tablist" aria-label="Tab Koleksi Pengajian">
         <a href="index.html?series=firanda-riyadush" class="collection-tab active" role="tab" aria-selected="true" data-series="firanda-riyadush">
           <span class="collection-tab-top">
             <span class="collection-tab-title">Kitab Riyadush Shalihin</span>
-            <span class="collection-tab-count" id="count-firanda-riyadush">167</span>
+            <span class="collection-tab-count" id="count-firanda-riyadush">—</span>
           </span>
           <span class="collection-tab-sub">Dr. Firanda Andirja</span>
         </a>
         <a href="index.html?series=firanda-baqarah" class="collection-tab" role="tab" aria-selected="false" data-series="firanda-baqarah">
           <span class="collection-tab-top">
             <span class="collection-tab-title">Al-Fatihah &amp; Al-Baqarah</span>
-            <span class="collection-tab-count" id="count-firanda-baqarah">55</span>
+            <span class="collection-tab-count" id="count-firanda-baqarah">—</span>
           </span>
           <span class="collection-tab-sub">Dr. Firanda Andirja</span>
         </a>
         <a href="index.html?series=firanda" class="collection-tab" role="tab" aria-selected="false" data-series="firanda">
           <span class="collection-tab-top">
             <span class="collection-tab-title">Tafsir Juz Amma</span>
-            <span class="collection-tab-count" id="count-firanda">26</span>
+            <span class="collection-tab-count" id="count-firanda">—</span>
           </span>
           <span class="collection-tab-sub">Dr. Firanda Andirja</span>
         </a>
         <a href="index.html?series=maza" class="collection-tab" role="tab" aria-selected="false" data-series="maza">
           <span class="collection-tab-top">
             <span class="collection-tab-title">Bulughul Maram</span>
-            <span class="collection-tab-count" id="count-maza">270</span>
+            <span class="collection-tab-count" id="count-maza">—</span>
           </span>
           <span class="collection-tab-sub">SS Dr. MAZA</span>
         </a>
@@ -82,57 +98,116 @@
     </div>
   </nav>
 
-  <!-- Hero Section -->
   <main id="main-content">
-    <section class="hero-section">
+    <!-- Section A — Brand Hero & Prominent Search -->
+    <section class="hero-section" aria-labelledby="brand-hero-heading">
       <div class="container">
-        <div style="display: flex; gap: var(--space-xs); align-items: center; margin-bottom: var(--space-xs);">
-          <span class="siri-badge" id="hero-badge">Pengajian Tafsir Al-Quran</span>
-          <span style="font-size: var(--font-xs); color: var(--text-soft);" id="hero-location">Juzuk 30 • Bacaan Mendalam &gt; 5 Minit</span>
-        </div>
-        <h1 id="hero-title">Tafsir Juz Amma</h1>
-        <p class="hero-subtitle" id="hero-subtitle">
-          Ringkasan bertulis mendalam (&gt;5 minit bacaan) kuliah Tafsir Juzuk 30 dalam Bahasa Melayu oleh <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong>
-          Diformat khusus untuk memudahkan pembacaan golongan pekak, sukar mendengar, dan rujukan pencinta ilmu.
+        <p class="hero-eyebrow">FAHAMCERAMAH</p>
+        <h1 id="brand-hero-heading" class="brand-hero-title">Jalan Menuju Syurga</h1>
+        <blockquote class="hero-hadith-quote">
+          <p>Nabi Muhammad ﷺ bersabda: <em>&ldquo;Barang siapa yang menempuh suatu jalan untuk menuntut ilmu, nescaya Allah akan memudahkan baginya jalan menuju ke syurga.&rdquo;</em></p>
+          <cite>— Sahih Muslim, 2699</cite>
+        </blockquote>
+        <p class="hero-subtitle">
+          Terokai ilmu Islam melalui bahan kuliah bertulis yang tersusun, boleh dicari dan mesra akses — khusus untuk pembaca, golongan pekak, dan sukar mendengar.
         </p>
 
-        <div class="stat-pills" aria-label="Statistik Kandungan">
-          <div class="stat-pill">
-            <span>📚 Siri Kuliah:</span>
-            <strong id="stat-total-videos">26 Kuliah</strong>
-          </div>
-          <div class="stat-pill">
-            <span>⏱ Jumlah Rekod:</span>
-            <strong id="stat-total-hours">~19 Jam</strong>
-          </div>
-          <div class="stat-pill">
-            <span>📜 Dalil Disemak:</span>
-            <strong id="stat-total-hadith">Al-Quran & Hadis</strong>
-          </div>
-          <div class="stat-pill">
-            <span>♿ Kebolehcapaian:</span>
-            <strong>WCAG 2.2 AA</strong>
-          </div>
-        </div>
-
-        <!-- Search Bar -->
+        <!-- Unified Search Bar -->
         <div class="search-wrapper" role="search">
-          <label for="search-input" class="sr-only">Cari topik, surah, dalil, atau hukum dalam ceramah</label>
-          <input
-            type="search"
-            id="search-input"
-            class="search-input"
-            placeholder="Cari surah atau topik (contoh: An-Naba, An-Nazi'at, Abasa, Al-Fajr, Al-Qadr, hari kiamat)..."
-            aria-label="Cari topik ceramah">
+          <label for="search-input" class="sr-only">Cari topik, tajuk kuliah, penceramah, koleksi, rujukan Al-Quran atau Hadis</label>
+          <div class="search-input-group">
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Cari topik, rujukan Al-Quran (cth: Al-Baqarah 255), Hadis, kitab atau penceramah..."
+              aria-label="Cari merentas semua kuliah, dalil Al-Quran dan Hadis"
+              autocomplete="off">
+            <button type="button" id="search-clear-btn" class="search-clear-btn" hidden aria-label="Kosongkan carian">✕</button>
+          </div>
+          <div class="search-category-bar" id="search-category-bar" role="group" aria-label="Kategori carian">
+            <button type="button" class="search-cat-btn active" data-search-cat="all" aria-pressed="true">Semua</button>
+            <button type="button" class="search-cat-btn" data-search-cat="quran" aria-pressed="false">Al-Quran</button>
+            <button type="button" class="search-cat-btn" data-search-cat="hadith" aria-pressed="false">Hadis</button>
+            <button type="button" class="search-cat-btn" data-search-cat="topic" aria-pressed="false">Topik</button>
+            <button type="button" class="search-cat-btn" data-search-cat="scholar" aria-pressed="false">Penceramah</button>
+          </div>
+          <div class="search-scope-row">
+            <label class="search-scope-toggle">
+              <input type="checkbox" id="search-all-collections" checked>
+              <span>Cari merentas semua koleksi</span>
+            </label>
+            <span id="search-status-text" class="search-status-text" aria-live="polite"></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Video Grid Section -->
-    <section class="container" style="padding-top: var(--space-xl);">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); flex-wrap: wrap; gap: var(--space-xs);">
-        <h2 id="section-heading">Senarai Siri Tafsir Juz Amma (Juzuk 30)</h2>
-        <span style="font-size: var(--font-sm); color: var(--text-muted);">Pilih mana-mana siri untuk membaca ringkasan penuh</span>
+    <!-- Personal Learning Hub (Continue Reading, Bookmarks & Recently Viewed — shown only when populated) -->
+    <section class="home-section container personal-learning-section no-print" id="pembelajaran-anda" aria-labelledby="pembelajaran-heading" hidden>
+      <div class="section-header-row">
+        <div>
+          <h2 id="pembelajaran-heading">Pembelajaran Anda</h2>
+          <p class="section-lead">Disimpan secara setempat pada pelayar anda — tiada akaun diperlukan.</p>
+        </div>
+      </div>
+      <div class="personal-learning-grid" id="personal-learning-grid">
+        <!-- Rendered dynamically by app.js from FahamLearning -->
+      </div>
+    </section>
+
+    <!-- Section B — Explore Collections -->
+    <section class="home-section container" id="koleksi" aria-labelledby="koleksi-heading">
+      <div class="section-header-row">
+        <div>
+          <h2 id="koleksi-heading">Terokai Koleksi Pengajian</h2>
+          <p class="section-lead">Pilih kitab atau siri tafsir untuk menelaah ringkasan kuliah yang tersusun.</p>
+        </div>
+      </div>
+      <div class="collections-grid" id="collections-grid">
+        <!-- Rendered dynamically from FahamCollections -->
+      </div>
+    </section>
+
+    <!-- Active Collection Detail & Lecture Listing -->
+    <section class="home-section container" id="senarai-kuliah" aria-labelledby="hero-title">
+      <div class="active-collection-banner">
+        <div class="active-collection-meta-top">
+          <span class="siri-badge" id="hero-badge">Pengajian Syarah Hadis &amp; Akhlak</span>
+          <span class="active-collection-location" id="hero-location">Bahagian 1 &amp; 2 (Bermula Bab 1) • Bacaan Mendalam &gt; 5 Minit</span>
+        </div>
+        <h2 id="hero-title" class="active-collection-title">Kitab Riyadush Shalihin (Imam An-Nawawi)</h2>
+        <p class="active-collection-meta-line" id="hero-scholar-book">
+          <strong>Penceramah:</strong> <span id="hero-scholar">Ustaz Dr. Firanda Andirja, Lc., M.A.</span> • <strong>Kitab:</strong> <span id="hero-book">Riyadush Shalihin (Imam An-Nawawi)</span>
+        </p>
+        <p class="active-collection-desc" id="hero-subtitle">
+          Ringkasan bertulis mendalam (&gt;5 minit bacaan) kuliah Syarah Kitab Riyadush Shalihin dalam Bahasa Melayu oleh <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong>
+        </p>
+        <div class="stat-pills" aria-label="Statistik Koleksi Aktif">
+          <div class="stat-pill">
+            <span>📚 Siri Kuliah:</span>
+            <strong id="stat-total-videos">—</strong>
+          </div>
+          <div class="stat-pill">
+            <span>⏱ Jumlah Rekod:</span>
+            <strong id="stat-total-hours">—</strong>
+          </div>
+          <div class="stat-pill">
+            <span>📜 Kandungan:</span>
+            <strong id="stat-total-hadith">Al-Quran &amp; Hadis</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filter Banner (shown for Topic / Global Search) -->
+      <div id="active-filter-bar" class="active-filter-bar" hidden>
+        <span id="active-filter-label"></span>
+        <button type="button" id="clear-filter-btn" class="filter-reset-btn">Kembali ke Koleksi Aktif</button>
+      </div>
+
+      <div class="section-header-row" style="margin-top: var(--space-lg);">
+        <h3 id="section-heading" class="lecture-list-heading">Senarai Siri Kitab Riyadush Shalihin (Bahagian 1 &amp; 2)</h3>
+        <span class="section-hint">Pilih mana-mana siri untuk membaca ringkasan penuh</span>
       </div>
 
       <div class="video-grid" id="video-grid">
@@ -140,15 +215,71 @@
       </div>
     </section>
 
-    <!-- About Section -->
-    <section class="container" id="tentang" style="padding: var(--space-2xl) var(--space-md); border-top: 1px solid var(--border-subtle); margin-top: var(--space-2xl);">
-      <div class="content-box">
-        <h2>Prinsip Projek FahamCeramah</h2>
+    <!-- Section C — Browse by Scholar -->
+    <section class="home-section container" id="penceramah" aria-labelledby="penceramah-heading">
+      <div class="section-header-row">
+        <div>
+          <h2 id="penceramah-heading">Terokai Mengikut Penceramah</h2>
+          <p class="section-lead">Senarai penceramah dijana secara langsung daripada koleksi pengajian yang tersedia.</p>
+        </div>
+      </div>
+      <div class="scholars-grid" id="scholars-grid">
+        <!-- Rendered dynamically from FahamCollections.getScholars -->
+      </div>
+    </section>
+
+    <!-- Section D — Browse by Topic -->
+    <section class="home-section container" id="topik" aria-labelledby="topik-heading">
+      <div class="section-header-row">
+        <div>
+          <h2 id="topik-heading">Terokai Mengikut Topik</h2>
+          <p class="section-lead">Hanya topik yang mempunyai kuliah berkaitan dipaparkan. Klik mana-mana topik untuk melihat siri kuliah yang sepadan.</p>
+        </div>
+      </div>
+      <div class="topics-list" id="topics-list" role="list" aria-label="Senarai Topik Pengajian">
+        <!-- Rendered dynamically from FahamCollections.getAvailableTopics -->
+      </div>
+    </section>
+
+    <!-- Section E — Recently Added -->
+    <section class="home-section container" id="terkini" aria-labelledby="terkini-heading">
+      <div class="section-header-row">
+        <div>
+          <h2 id="terkini-heading">Kuliah Terkini</h2>
+          <p class="section-lead">Disusun berdasarkan tarikh rakaman kuliah sebenar merentas semua koleksi.</p>
+        </div>
+      </div>
+      <div class="recent-grid" id="recent-grid">
+        <!-- Rendered dynamically from actual date_recorded -->
+      </div>
+    </section>
+
+    <!-- Section E2 — Guided Learning Pathways -->
+    <section class="home-section container" id="laluan-ilmu" aria-labelledby="laluan-heading">
+      <div class="section-header-row">
+        <div>
+          <h2 id="laluan-heading">Laluan Pembelajaran Berpandu</h2>
+          <p class="section-lead">Urutan bacaan terancang menggunakan kuliah sedia ada berserta penjejakan kemajuan setempat.</p>
+        </div>
+        <a href="dalil.html" class="card-action-btn" style="text-decoration: none;">Terokai Indeks Dalil →</a>
+      </div>
+      <div class="pathways-grid" id="pathways-grid">
+        <!-- Rendered dynamically from data/pathways.json -->
+      </div>
+    </section>
+
+    <!-- Section F — About FahamCeramah -->
+    <section class="home-section container" id="tentang" aria-labelledby="tentang-heading">
+      <div class="content-box about-box">
+        <h2 id="tentang-heading">Tentang FahamCeramah</h2>
         <p>
-          Projek ini dibina sebagai wadah pemeliharaan ilmu agama dan instrumen kebolehcapaian (accessibility) bagi membolehkan masyarakat yang mengalami masalah pendengaran atau lebih gemar membaca untuk menelaah kuliah-kuliah agama dalam Bahasa Melayu dengan tepat.
+          <strong>FahamCeramah</strong> dibina sebagai wadah pemeliharaan ilmu Islam dan instrumen kebolehcapaian (<em>accessibility</em>) bagi membolehkan masyarakat yang mengalami masalah pendengaran atau lebih selesa membaca untuk menelaah kuliah agama dalam Bahasa Melayu secara tersusun.
+        </p>
+        <p>
+          <strong>Sifat Pendidikan &amp; Batasan:</strong> FahamCeramah ialah sumber rujukan pendidikan, <strong>bukan platform fatwa</strong>. Ringkasan bertulis ini tidak boleh dianggap sebagai hukum agama muktamad tanpa merujuk kepada penjelasan asal penceramah atau para ulama yang muktabar.
         </p>
         <p id="about-integrity">
-          <strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, hadis sahih, dan huraian tafsir diekstrak secara setia daripada penyampaian Ustaz Dr. Firanda Andirja, Lc., M.A. serta kitab tafsir muktabar tanpa sebarang rekaan atau tokok tambah dalil.
+          <strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, hadis, dan huraian syarah diekstrak secara setia daripada penyampaian penceramah asal tanpa sebarang rekaan atau tokok tambah dalil.
         </p>
       </div>
     </section>
@@ -157,28 +288,28 @@
   <!-- Footer & Disclaimer Footnote -->
   <footer class="site-footer">
     <div class="container">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: 1px solid var(--border-subtle);">
+      <div class="footer-top-row">
         <div>
-          <p style="margin: 0; font-weight: 700; color: var(--text-main); font-size: var(--font-md);">📖 FahamCeramah</p>
-          <p style="margin: 4px 0 0 0; font-size: var(--font-xs); color: var(--text-muted);">Wadah Pengajian &amp; Ringkasan Kuliah Tafsir &amp; Hadis Boleh Akses</p>
+          <p class="footer-brand">📖 FahamCeramah — Jalan Menuju Syurga</p>
+          <p class="footer-tagline">Wadah Pengajian &amp; Ringkasan Kuliah Tafsir &amp; Hadis Boleh Akses</p>
         </div>
         <div>
-          <p style="margin: 0; font-size: var(--font-xs); color: var(--text-muted);">Inisiatif Aksesibiliti &amp; Perkongsian Ilmu Percuma</p>
+          <p class="footer-tagline">Inisiatif Aksesibiliti &amp; Perkongsian Ilmu Percuma</p>
         </div>
       </div>
 
-      <!-- Footnote Disclaimer -->
-      <div style="margin-top: var(--space-md); font-size: var(--font-xs); color: var(--text-muted); line-height: 1.6;">
-        <p style="margin: 0 0 6px 0; font-weight: 600; color: var(--text-soft);">
-          📌 <strong>Penafian &amp; Penghargaan:</strong>
+      <!-- Footnote Disclaimer (synced dynamically with active collection) -->
+      <div class="footer-disclaimer-block">
+        <p class="footer-disclaimer-heading">
+          📌 <strong>Penafian &amp; Penghargaan (<span id="footer-disclaimer-collection">Koleksi Aktif</span>):</strong>
         </p>
         <p style="margin: 0;" id="footer-disclaimer-text">
-          Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Tafsir Al-Fatihah, Al-Baqarah dan Ayat Kursi yang diringkaskan di laman ini adalah milik <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> dan seluruh barisan pasukan penerbitan beliau (<strong>Firanda Andirja Official / Bekal Islam</strong>). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah Ustaz Dr. Firanda Andirja dan pasukan beliau.
+          Semua rakaman video kuliah asal yang diringkaskan di laman ini adalah milik penuh penceramah dan pasukan penerbitan asal. FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk tujuan pendidikan dan kemudahan akses, khususnya bagi golongan pekak dan sukar mendengar.
         </p>
       </div>
 
       <!-- Studio Credit -->
-      <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--border-subtle); font-size: var(--font-xs); color: var(--text-soft); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+      <div class="footer-credit-row">
         <span>Design &amp; build by <a href="https://hur-studio.github.io/" target="_blank" rel="noopener noreferrer"><strong>hur-studio</strong></a></span>
         <span><a href="https://hur-studio.github.io/" target="_blank" rel="noopener noreferrer" style="color: var(--text-soft);">https://hur-studio.github.io/</a></span>
       </div>
@@ -205,7 +336,63 @@
     </div>
   </dialog>
 
-  <script src="js/api.js?v=20261202h"></script>
-  <script src="js/app.js?v=20261202h"></script>
+  <!-- Accessibility & Reading Settings Dialog -->
+  <dialog id="a11y-settings-dialog" class="a11y-dialog" aria-labelledby="a11y-dialog-title">
+    <div class="a11y-sheet">
+      <div class="pocket-header">
+        <div>
+          <h2 id="a11y-dialog-title" class="pocket-title">Tetapan Bacaan &amp; Aksesibiliti</h2>
+          <p class="pocket-subtitle">Disimpan secara automatik pada pelayar anda.</p>
+        </div>
+        <button type="button" class="pocket-close-btn" id="a11y-close-btn" aria-label="Tutup tetapan">✕</button>
+      </div>
+
+      <div class="a11y-group">
+        <span class="a11y-label">Tema Bacaan</span>
+        <div class="a11y-btn-row" role="group" aria-label="Pilih tema bacaan">
+          <button type="button" class="a11y-option-btn" data-pref-theme="light" aria-pressed="false">☀️ Terang</button>
+          <button type="button" class="a11y-option-btn" data-pref-theme="sepia" aria-pressed="false">📜 Sepia</button>
+          <button type="button" class="a11y-option-btn" data-pref-theme="dark" aria-pressed="false">🌙 Gelap</button>
+        </div>
+      </div>
+
+      <div class="a11y-group">
+        <span class="a11y-label">Saiz Teks</span>
+        <div class="a11y-btn-row" role="group" aria-label="Pilih saiz teks">
+          <button type="button" class="a11y-option-btn" data-pref-scale="0.9" aria-pressed="false">Kecil</button>
+          <button type="button" class="a11y-option-btn" data-pref-scale="1" aria-pressed="false">Normal</button>
+          <button type="button" class="a11y-option-btn" data-pref-scale="1.15" aria-pressed="false">Besar</button>
+          <button type="button" class="a11y-option-btn" data-pref-scale="1.3" aria-pressed="false">Sangat Besar</button>
+        </div>
+      </div>
+
+      <div class="a11y-group">
+        <span class="a11y-label">Jarak Baris</span>
+        <div class="a11y-btn-row" role="group" aria-label="Pilih jarak baris teks">
+          <button type="button" class="a11y-option-btn" data-pref-lh="1.65" aria-pressed="false">Rapat</button>
+          <button type="button" class="a11y-option-btn" data-pref-lh="1.82" aria-pressed="false">Selesa</button>
+          <button type="button" class="a11y-option-btn" data-pref-lh="2.05" aria-pressed="false">Luas</button>
+        </div>
+      </div>
+
+      <div class="a11y-group">
+        <label class="a11y-switch-row" for="a11y-reduce-motion">
+          <span>Kurangkan animasi &amp; pergerakan</span>
+          <input type="checkbox" id="a11y-reduce-motion">
+        </label>
+      </div>
+
+      <div class="a11y-footer">
+        <button type="button" class="filter-reset-btn" id="a11y-reset-btn">Tetapkan Semula Asal</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/preferences.js?v=20261203f"></script>
+  <script src="js/collections.js?v=20261203f"></script>
+  <script src="js/learning.js?v=20261203f"></script>
+  <script src="js/search.js?v=20261203f"></script>
+  <script src="js/api.js?v=20261203f"></script>
+  <script src="js/app.js?v=20261203f"></script>
 </body>
 </html>

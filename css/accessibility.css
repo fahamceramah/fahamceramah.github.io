@@ -104,10 +104,71 @@
 [data-theme="dark"] .collection-tab.active,
 [data-theme="dark"] .pocket-item.active,
 [data-theme="dark"] .pocket-chip.active,
+[data-theme="dark"] .topic-chip.active,
+[data-theme="dark"] .tb-btn.active,
+[data-theme="dark"] .a11y-option-btn.active,
+[data-theme="dark"] .search-cat-btn.active,
+[data-theme="dark"] .section-action-btn.active,
+[data-theme="dark"] .collection-card.is-active .collection-card-btn,
+[data-theme="dark"] .collection-card-btn:hover,
 [data-theme="dark"] .mobile-trigger-cta {
   background-color: #047857;
   border-color: #059669;
   color: #ffffff;
+}
+
+[data-theme="dark"] .match-badge.match-hadith,
+[data-theme="dark"] .origin-badge.origin-hadith_evidence,
+[data-theme="dark"] .review-status-pill.status-pending {
+  background-color: #451a03;
+  border-color: #b45309;
+  color: #fde68a;
+}
+
+[data-theme="dark"] .origin-badge.origin-editorial_summary {
+  background-color: #1e3a5f;
+  border-color: #3b82f6;
+  color: #bfdbfe;
+}
+
+[data-theme="dark"] .review-status-pill.status-warning {
+  background-color: #450a0a;
+  border-color: #dc2626;
+  color: #fecaca;
+}
+
+[data-theme="dark"] .ref-auth-unverified {
+  color: #fcd34d;
+}
+
+[data-theme="dark"] .search-highlight {
+  background-color: #ca8a04;
+  color: #ffffff;
+}
+
+/* Reduced Motion Support (WCAG 2.3.3 — OS preference + user setting) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduce-motion="true"] {
+  scroll-behavior: auto;
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }
 
 /* ----------------------------------------------------
@@ -118,12 +179,19 @@
     background-color: #ffffff !important;
     color: #000000 !important;
     font-size: 11pt !important;
-    line-height: 1.5 !important;
+    line-height: 1.55 !important;
+    padding-bottom: 0 !important;
   }
 
   .site-header,
   .site-footer,
+  .collection-bar,
   .sticky-bottom-bar,
+  .reading-toolbar,
+  .article-toc,
+  .a11y-dialog,
+  .active-filter-bar,
+  .video-collapsible-bar,
   .video-embed-container,
   .tab-nav-wrapper,
   .btn-print,
@@ -132,21 +200,38 @@
     display: none !important;
   }
 
-  .container {
+  .container,
+  .reading-prose {
     max-width: 100% !important;
     padding: 0 !important;
+  }
+
+  .content-box,
+  .reference-card,
+  .topic-card,
+  .term-card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .reference-card {
+    border-left: 3px solid #333 !important;
+    padding-left: 12pt !important;
+    page-break-inside: avoid;
   }
 
   .tab-pane {
     display: block !important;
     margin-bottom: 24pt !important;
-    page-break-inside: avoid;
   }
 
   .arabic-text {
     border: 1px solid #ccc !important;
     background: #fdfdfd !important;
+    color: #000000 !important;
     font-size: 14pt !important;
+    page-break-inside: avoid;
   }
 
   a {
