@@ -233,12 +233,14 @@ function renderCeramahPage(v) {
   const wordCount = v.word_count || ((v.summary.short || '') + ' ' + (v.summary.detailed || '')).split(/\s+/).filter(Boolean).length;
   const readingMin = v.reading_time_min || Math.max(2, Math.ceil(wordCount / 200));
 
+  const isLongRead = isFiranda || readingMin >= 6;
+
   const sourceLine = isFiranda
     ? `Kuliah asal ${v.series_name} oleh <strong>${v.speaker}</strong>. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`
-    : `Kuliah asal dirakam di Masjid Alwi, Kangar, Perlis. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`;
+    : `Kuliah asal dirakam di ${col && col.location ? col.location : 'Masjid Alwi, Kangar, Perlis'}. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`;
 
   const detailedHeading = col
-    ? (isFiranda ? `${col.detailedHeadingPrefix} (~${readingMin} Minit Bacaan)` : col.detailedHeadingPrefix)
+    ? (isLongRead ? `${col.detailedHeadingPrefix} (~${readingMin} Minit Bacaan)` : col.detailedHeadingPrefix)
     : `Huraian Terperinci`;
 
   const shortHeading = col ? col.shortHeading : `Ringkasan Eksekutif`;
@@ -387,7 +389,7 @@ function renderCeramahPage(v) {
       <div class="video-frame-container" id="video-player-container">
         <iframe
           id="yt-iframe"
-          src="https://www.youtube-nocookie.com/embed/${v.video_id}?enablejsapi=1"
+          src="https://www.youtube-nocookie.com/embed/${v.youtube_id || v.video_id}?enablejsapi=1${v.segment_start_sec ? `&start=${Math.floor(v.segment_start_sec)}` : ''}"
           title="Rakaman Video Kuliah ${v.short_title}"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
@@ -398,7 +400,7 @@ function renderCeramahPage(v) {
     <!-- Scrollable Tab Bar -->
     <div class="tab-nav-wrapper" id="ceramah-tablist" role="tablist" aria-label="Bahagian Kandungan Kuliah">
       <button type="button" class="tab-btn active" id="btn-tab-pantas" role="tab" aria-selected="true" aria-controls="tab-pantas" data-tab="tab-pantas">Ringkasan Pantas</button>
-      <button type="button" class="tab-btn" id="btn-tab-penuh" role="tab" aria-selected="false" aria-controls="tab-penuh" data-tab="tab-penuh">${isFiranda ? `Bacaan Penuh (~${readingMin} Min)` : 'Ringkasan Penuh'}</button>
+      <button type="button" class="tab-btn" id="btn-tab-penuh" role="tab" aria-selected="false" aria-controls="tab-penuh" data-tab="tab-penuh">${isLongRead ? `Bacaan Penuh (~${readingMin} Min)` : 'Ringkasan Penuh'}</button>
       <button type="button" class="tab-btn" id="btn-tab-topik" role="tab" aria-selected="false" aria-controls="tab-topik" data-tab="tab-topik">Topik &amp; Cap Masa (${topics.length})</button>
       <button type="button" class="tab-btn" id="btn-tab-dalil" role="tab" aria-selected="false" aria-controls="tab-dalil" data-tab="tab-dalil">Dalil &amp; Hadis (${references.length})</button>
       <button type="button" class="tab-btn" id="btn-tab-glosari" role="tab" aria-selected="false" aria-controls="tab-glosari" data-tab="tab-glosari">Glosari Istilah (${terminology.length})</button>

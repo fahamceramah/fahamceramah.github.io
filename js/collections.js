@@ -30,6 +30,30 @@
       disclaimerMd: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Syarah Kitab Riyadush Shalihin yang diringkaskan di sini adalah milik **Ustaz Dr. Firanda Andirja, Lc., M.A.** dan seluruh pasukan penerbitan beliau (**Firanda Andirja Official / Bekal Islam**). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu semata-mata untuk memudahkan capaian ilmu, rujukan pendidikan, serta manfaat golongan pekak dan sukar mendengar.',
       matchVideo: (v) => (v.series_name || '') === 'Kitab Riyadush Shalihin'
     },
+    'nasaie-solat': {
+      id: 'nasaie-solat',
+      seriesName: 'Daurah Kitab Solat (Sahih Muslim)',
+      shortLabel: 'Kitab Solat (Sahih Muslim)',
+      bookTitle: 'Sahih Muslim — Kitab As-Solat (Imam Muslim bin Al-Hajjaj)',
+      scholar: 'Maulana Dr. Nasaie Hanaffie',
+      scholarShort: 'Maulana Dr. Nasaie',
+      rightsHolder: 'PROmediaTAJDID / Maulana Dr. Nasaie Hanaffie',
+      permissionStatus: 'verification_required',
+      badge: 'Daurah Kitab Hadis & Fiqh Solat',
+      location: 'Auditorium KUIPs, Perlis',
+      title: 'Daurah Kitab Solat Dari Sahih Muslim',
+      shortDescription: 'Syarah komprehensif hadis-hadis Kitab Solat daripada Sahih Muslim dibahagikan kepada bacaan mendalam 10–15 minit bagi setiap bahagian kuliah.',
+      subtitle: 'Ringkasan bertulis mendalam (10–15 minit bacaan setiap bahagian) daripada siri Daurah Kitab Solat Dari Sahih Muslim oleh <strong>Maulana Dr. Nasaie Hanaffie</strong> di Auditorium KUIPs, Perlis. Diformat khusus untuk pembacaan teliti tanpa tertinggal maklumat penting.',
+      placeholder: 'Cari hadis atau topik solat (contoh: azan, iqamah, kiblat, sutrah, qunut, bacaan fatihah)...',
+      heading: 'Senarai Bahagian Daurah Kitab Solat (Sahih Muslim)',
+      dalilLabel: 'Hadis Sahih Muslim & Al-Quran',
+      detailedHeadingPrefix: 'Huraian Mendalam Syarah Sahih Muslim & Fiqh Solat',
+      shortHeading: 'Ringkasan Eksekutif (3 Minit Bacaan)',
+      about: '<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, matan hadis Sahih Muslim, perbandingan mazhab, dan huraian fiqh solat diekstrak secara setia daripada rakaman audio asal penyampaian Maulana Dr. Nasaie Hanaffie tanpa sebarang rekaan atau tokok tambah dalil.',
+      disclaimerHtml: 'Semua rakaman video kuliah asal yang diringkaskan di laman ini adalah hasil usaha gigih pihak <strong>PROmediaTAJDID</strong> dan penyampaian <strong>Maulana Dr. Nasaie Hanaffie</strong> di Auditorium KUIPs, Perlis. FahamCeramah hanya menyediakan ringkasan bertulis mendalam dalam Bahasa Melayu, susunan dalil hadis, dan carian topik semata-mata untuk memudahkan rujukan serta memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah mereka.',
+      disclaimerMd: 'Semua rakaman video kuliah asal yang diringkaskan di sini adalah hasil usaha gigih pihak **PROmediaTAJDID** dan penyampaian **Maulana Dr. Nasaie Hanaffie** di Auditorium KUIPs, Perlis. FahamCeramah hanya menyediakan ringkasan bertulis mendalam dalam Bahasa Melayu semata-mata untuk memudahkan capaian ilmu, rujukan pendidikan, serta manfaat golongan pekak dan sukar mendengar.',
+      matchVideo: (v) => (v.series_name || '') === 'Daurah Kitab Solat (Sahih Muslim)'
+    },
     'firanda-baqarah': {
       id: 'firanda-baqarah',
       seriesName: 'Tafsir Al-Fatihah & Al-Baqarah',
@@ -104,9 +128,11 @@
         const sn = (v.series_name || '');
         if (sn === 'Bulughul Maram') return true;
         return sn !== 'Kitab Riyadush Shalihin' &&
+               sn !== 'Daurah Kitab Solat (Sahih Muslim)' &&
                sn !== 'Tafsir Al-Fatihah & Al-Baqarah' &&
                sn !== 'Tafsir Juz Amma' &&
-               !(v.speaker || '').toLowerCase().includes('firanda');
+               !(v.speaker || '').toLowerCase().includes('firanda') &&
+               !(v.speaker || '').toLowerCase().includes('nasaie');
       }
     }
   };
