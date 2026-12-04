@@ -2,6 +2,16 @@
  * FahamCeramah - Dedicated Ceramah Reading Page Controller (Universal GitHub Pages & Local)
  */
 document.addEventListener('DOMContentLoaded', async () => {
+  // Wire static header/bottom buttons (CSP-safe, no inline onclick)
+  const printTopBtn = document.getElementById('btn-print-top');
+  if (printTopBtn) {
+    printTopBtn.addEventListener('click', () => window.print());
+  }
+  const scrollTopBtn = document.getElementById('btn-scroll-top');
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
   const urlParams = new URLSearchParams(window.location.search);
   const videoId = urlParams.get('id') || 'sg2LSuC8ATQ'; // Default to Siri 1 if none provided
 
@@ -70,6 +80,26 @@ function updateArticleSeoMetadata(v) {
   scriptEl.textContent = JSON.stringify(ld);
 }
 
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeExternalUrl(url) {
+  const raw = String(url || '').trim();
+  if (/^https?:\/\//i.test(raw)) return raw;
+  return '#';
+}
+
+function safeYoutubeId(id) {
+  const clean = String(id || '').trim();
+  return /^[A-Za-z0-9_-]{6,32}$/.test(clean) ? clean : '';
+}
+
 async function renderRelatedLectures(v) {
   const container = document.getElementById('ceramah-content');
   if (!container || !window.API || !window.FahamCollections) return;
@@ -90,20 +120,20 @@ async function renderRelatedLectures(v) {
     section.setAttribute('aria-label', 'Navigasi Siri Kuliah Berkaitan');
     section.innerHTML = `
       <div class="related-header-row">
-        <h2 class="related-heading">Kuliah Berkaitan dalam ${col.shortLabel}</h2>
+        <h2 class="related-heading">Kuliah Berkaitan dalam ${escapeHtml(col.shortLabel)}</h2>
         <a href="dalil.html" class="card-action-btn" style="text-decoration: none;">Terokai Indeks Dalil →</a>
       </div>
       <div class="related-nav-grid">
         ${prev ? `
           <a href="ceramah.html?id=${encodeURIComponent(prev.video_id)}" class="related-nav-card">
-            <span class="related-dir-label">← Siri Sebelumnya (Siri ${prev.series_no})</span>
-            <span class="related-card-title">${prev.short_title}</span>
+            <span class="related-dir-label">← Siri Sebelumnya (Siri ${escapeHtml(prev.series_no)})</span>
+            <span class="related-card-title">${escapeHtml(prev.short_title)}</span>
           </a>
         ` : '<div></div>'}
         ${next ? `
           <a href="ceramah.html?id=${encodeURIComponent(next.video_id)}" class="related-nav-card related-nav-next">
-            <span class="related-dir-label">Siri Seterusnya (Siri ${next.series_no}) →</span>
-            <span class="related-card-title">${next.short_title}</span>
+            <span class="related-dir-label">Siri Seterusnya (Siri ${escapeHtml(next.series_no)}) →</span>
+            <span class="related-card-title">${escapeHtml(next.short_title)}</span>
           </a>
         ` : ''}
       </div>
@@ -157,7 +187,7 @@ function formatProseParagraphs(text, collectHeadings) {
       const hasArabic = /[\u0600-\u06FF]/.test(block);
       const hasLatin = /[A-Za-z]/.test(block);
       if (hasArabic && !hasLatin) {
-        return `<div class="arabic-text" dir="rtl" lang="ar">${block}</div>`;
+        return `<div class="arabic-text" dir="rtl" lang="ar">${escapeHtml(block)}</div>`;
       }
 
       // Short numbered section heading line (no linebreaks, does not end with a full stop)
@@ -168,7 +198,7 @@ function formatProseParagraphs(text, collectHeadings) {
           headings.push({ id, text: block });
           return `
             <div class="prose-heading-wrap">
-              <h3 id="${id}" class="prose-section-heading" tabindex="-1">${block}</h3>
+              <h3 id="${id}" class="prose-section-heading" tabindex="-1">${escapeHtml(block)}</h3>
               <div class="prose-heading-actions no-print">
                 <button type="button" class="section-action-btn" data-sec-bookmark="${id}" aria-pressed="false" aria-label="Tanda buku bahagian ini" title="Simpan penanda buku bahagian ini">☆</button>
                 <button type="button" class="section-action-btn" data-sec-share="${id}" aria-label="Salin pautan bahagian ini" title="Salin pautan bahagian ini">#</button>
@@ -176,10 +206,10 @@ function formatProseParagraphs(text, collectHeadings) {
             </div>
           `;
         }
-        return `<h3 class="prose-section-heading">${block}</h3>`;
+        return `<h3 class="prose-section-heading">${escapeHtml(block)}</h3>`;
       }
 
-      return `<p>${block}</p>`;
+      return `<p>${escapeHtml(block)}</p>`;
     })
     .join('');
 
@@ -191,7 +221,7 @@ function buildTocHtml(headings) {
   const openAttr = window.innerWidth >= 960 ? ' open' : '';
   const items = headings.map((h) => `
     <li>
-      <a href="#${h.id}" class="toc-link" data-toc-target="${h.id}">${h.text}</a>
+      <a href="#${escapeHtml(h.id)}" class="toc-link" data-toc-target="${escapeHtml(h.id)}">${escapeHtml(h.text)}</a>
     </li>
   `).join('');
 
@@ -235,9 +265,12 @@ function renderCeramahPage(v) {
 
   const isLongRead = isFiranda || readingMin >= 6;
 
+  const safeYtUrl = escapeHtml(safeExternalUrl(v.youtube_url));
+  const safeEmbedId = safeYoutubeId(v.youtube_id || v.video_id);
+
   const sourceLine = isFiranda
-    ? `Kuliah asal ${v.series_name} oleh <strong>${v.speaker}</strong>. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`
-    : `Kuliah asal dirakam di ${col && col.location ? col.location : 'Masjid Alwi, Kangar, Perlis'}. Sumber YouTube: <a href="${v.youtube_url}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`;
+    ? `Kuliah asal ${escapeHtml(v.series_name)} oleh <strong>${escapeHtml(v.speaker)}</strong>. Sumber YouTube: <a href="${safeYtUrl}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`
+    : `Kuliah asal dirakam di ${escapeHtml(col && col.location ? col.location : 'Masjid Alwi, Kangar, Perlis')}. Sumber YouTube: <a href="${safeYtUrl}" target="_blank" rel="noopener noreferrer">Tonton di YouTube ↗</a>`;
 
   const detailedHeading = col
     ? (isLongRead ? `${col.detailedHeadingPrefix} (~${readingMin} Minit Bacaan)` : col.detailedHeadingPrefix)
@@ -260,36 +293,36 @@ function renderCeramahPage(v) {
 
   function renderQuranCard(qRef) {
     const surahMeta = (qRef.surah_name && qRef.surah_number != null && qRef.ayah_number != null)
-      ? `<p class="ref-meta-line"><strong>Surah:</strong> ${qRef.surah_name} (Surah ke-${qRef.surah_number}, Ayat ${qRef.ayah_number}) | <strong>Sumber:</strong> ${qRef.source_attribution}</p>`
-      : `<p class="ref-meta-line"><strong>Sumber:</strong> ${qRef.source_attribution}</p>`;
+      ? `<p class="ref-meta-line"><strong>Surah:</strong> ${escapeHtml(qRef.surah_name)} (Surah ke-${escapeHtml(qRef.surah_number)}, Ayat ${escapeHtml(qRef.ayah_number)}) | <strong>Sumber:</strong> ${escapeHtml(qRef.source_attribution)}</p>`
+      : `<p class="ref-meta-line"><strong>Sumber:</strong> ${escapeHtml(qRef.source_attribution)}</p>`;
 
     return `
       <article class="reference-card ref-type-quran">
         <div class="ref-header">
           <div class="ref-title-group">
             ${FI ? FI.renderOriginTag('quran_evidence') : '<span class="ref-type-badge">Al-Quran</span>'}
-            <h3 class="ref-title">${qRef.reference}</h3>
+            <h3 class="ref-title">${escapeHtml(qRef.reference)}</h3>
           </div>
-          ${qRef.lecture_timestamp ? `<button type="button" class="timestamp-badge" onclick="seekVideo('${qRef.lecture_timestamp}')" aria-label="Lompat ke minit ${qRef.lecture_timestamp}">⏱ ${qRef.lecture_timestamp}</button>` : ''}
+          ${qRef.lecture_timestamp ? `<button type="button" class="timestamp-badge" data-seek-ts="${escapeHtml(qRef.lecture_timestamp)}" aria-label="Lompat ke minit ${escapeHtml(qRef.lecture_timestamp)}">⏱ ${escapeHtml(qRef.lecture_timestamp)}</button>` : ''}
         </div>
         ${surahMeta}
-        ${qRef.text_ar ? `<div class="arabic-text" dir="rtl" lang="ar" aria-label="Teks Arab Ayat Al-Quran">${qRef.text_ar}</div>` : ''}
-        ${qRef.text_ms ? `<div class="dalil-translation" dir="ltr" lang="ms"><strong>Terjemahan:</strong> "${qRef.text_ms}"</div>` : ''}
+        ${qRef.text_ar ? `<div class="arabic-text" dir="rtl" lang="ar" aria-label="Teks Arab Ayat Al-Quran">${escapeHtml(qRef.text_ar)}</div>` : ''}
+        ${qRef.text_ms ? `<div class="dalil-translation" dir="ltr" lang="ms"><strong>Terjemahan:</strong> "${escapeHtml(qRef.text_ms)}"</div>` : ''}
       </article>
     `;
   }
 
   function renderHadithCard(hRef) {
     const attributionParts = [];
-    if (hRef.narrator) attributionParts.push(`<strong>Perawi:</strong> ${hRef.narrator}`);
-    if (hRef.source_book) attributionParts.push(`<strong>Kitab / Sumber:</strong> ${hRef.source_book}`);
-    if (hRef.kitab) attributionParts.push(`<strong>Kitab:</strong> ${hRef.kitab}`);
-    if (hRef.bab) attributionParts.push(`<strong>Bab:</strong> ${hRef.bab}`);
-    if (hRef.hadith_number) attributionParts.push(`<strong>No. Hadis:</strong> ${hRef.hadith_number}`);
-    if (hRef.edition) attributionParts.push(`<strong>Edisi:</strong> ${hRef.edition}`);
+    if (hRef.narrator) attributionParts.push(`<strong>Perawi:</strong> ${escapeHtml(hRef.narrator)}`);
+    if (hRef.source_book) attributionParts.push(`<strong>Kitab / Sumber:</strong> ${escapeHtml(hRef.source_book)}`);
+    if (hRef.kitab) attributionParts.push(`<strong>Kitab:</strong> ${escapeHtml(hRef.kitab)}`);
+    if (hRef.bab) attributionParts.push(`<strong>Bab:</strong> ${escapeHtml(hRef.bab)}`);
+    if (hRef.hadith_number) attributionParts.push(`<strong>No. Hadis:</strong> ${escapeHtml(hRef.hadith_number)}`);
+    if (hRef.edition) attributionParts.push(`<strong>Edisi:</strong> ${escapeHtml(hRef.edition)}`);
 
     const authHtml = hRef.grade
-      ? `<div class="ref-auth-row"><strong>Darjat / Penilaian:</strong> <span class="ref-grade">${hRef.grade}</span>${hRef.grading_source ? ` <span class="ref-grading-source">(${hRef.grading_source})</span>` : ''}</div>`
+      ? `<div class="ref-auth-row"><strong>Darjat / Penilaian:</strong> <span class="ref-grade">${escapeHtml(hRef.grade)}</span>${hRef.grading_source ? ` <span class="ref-grading-source">(${escapeHtml(hRef.grading_source)})</span>` : ''}</div>`
       : `<div class="ref-auth-row ref-auth-unverified"><strong>Darjat / Penilaian:</strong> <span>Tidak dinyatakan dalam data — perlu semakan rujukan asal</span></div>`;
 
     return `
@@ -297,15 +330,15 @@ function renderCeramahPage(v) {
         <div class="ref-header">
           <div class="ref-title-group">
             ${FI ? FI.renderOriginTag('hadith_evidence') : '<span class="ref-type-badge">Hadis</span>'}
-            <h3 class="ref-title">${hRef.reference}</h3>
+            <h3 class="ref-title">${escapeHtml(hRef.reference)}</h3>
           </div>
-          ${hRef.lecture_timestamp ? `<button type="button" class="timestamp-badge" onclick="seekVideo('${hRef.lecture_timestamp}')" aria-label="Lompat ke minit ${hRef.lecture_timestamp}">⏱ ${hRef.lecture_timestamp}</button>` : ''}
+          ${hRef.lecture_timestamp ? `<button type="button" class="timestamp-badge" data-seek-ts="${escapeHtml(hRef.lecture_timestamp)}" aria-label="Lompat ke minit ${escapeHtml(hRef.lecture_timestamp)}">⏱ ${escapeHtml(hRef.lecture_timestamp)}</button>` : ''}
         </div>
 
         ${attributionParts.length > 0 ? `<p class="ref-meta-line">${attributionParts.join(' | ')}</p>` : ''}
         ${authHtml}
-        ${hRef.text_ar ? `<div class="arabic-text" dir="rtl" lang="ar" aria-label="Teks Arab Hadis">${hRef.text_ar}</div>` : ''}
-        ${hRef.text_ms ? `<div class="dalil-translation" dir="ltr" lang="ms"><strong>Terjemahan:</strong> "${hRef.text_ms}"</div>` : ''}
+        ${hRef.text_ar ? `<div class="arabic-text" dir="rtl" lang="ar" aria-label="Teks Arab Hadis">${escapeHtml(hRef.text_ar)}</div>` : ''}
+        ${hRef.text_ms ? `<div class="dalil-translation" dir="ltr" lang="ms"><strong>Terjemahan:</strong> "${escapeHtml(hRef.text_ms)}"</div>` : ''}
       </article>
     `;
   }
@@ -327,7 +360,7 @@ function renderCeramahPage(v) {
   const editorialNotesHtml = meta && meta.editorial_notes.length > 0
     ? `<aside class="editorial-notes-panel" aria-label="Nota Editorial">
          <div class="section-origin-row">${originEditorialNote}</div>
-         <ul>${meta.editorial_notes.map((n) => `<li>${n}</li>`).join('')}</ul>
+         <ul>${meta.editorial_notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
        </aside>`
     : '';
 
@@ -337,20 +370,20 @@ function renderCeramahPage(v) {
       <nav class="ceramah-breadcrumb" aria-label="Breadcrumb">
         <a href="index.html">Utama</a>
         <span aria-hidden="true">›</span>
-        <a href="${backUrl}">${v.series_name}</a>
+        <a href="${escapeHtml(backUrl)}">${escapeHtml(v.series_name)}</a>
         <span aria-hidden="true">›</span>
-        <span aria-current="page">Siri ${v.series_no}</span>
+        <span aria-current="page">Siri ${escapeHtml(v.series_no)}</span>
       </nav>
 
       <div class="meta-tags-row">
-        <span class="siri-badge">Siri ${v.series_no}</span>
-        <span class="meta-badge">${v.book_section}</span>
+        <span class="siri-badge">Siri ${escapeHtml(v.series_no)}</span>
+        <span class="meta-badge">${escapeHtml(v.book_section)}</span>
         <span class="meta-badge">Durasi: ~${durationMin} minit</span>
         <span class="reading-time-tag">📖 Anggaran Bacaan: ~${readingMin} minit (${wordCount.toLocaleString()} patah perkataan)</span>
-        <span class="meta-badge">Penceramah: ${v.speaker}</span>
+        <span class="meta-badge">Penceramah: ${escapeHtml(v.speaker)}</span>
       </div>
 
-      <h1 id="ceramah-title">${v.title}</h1>
+      <h1 id="ceramah-title">${escapeHtml(v.title)}</h1>
       <p style="color: var(--text-muted); font-size: var(--font-sm); margin-bottom: 0;">
         ${sourceLine}
       </p>
@@ -389,8 +422,8 @@ function renderCeramahPage(v) {
       <div class="video-frame-container" id="video-player-container">
         <iframe
           id="yt-iframe"
-          src="https://www.youtube-nocookie.com/embed/${v.youtube_id || v.video_id}?enablejsapi=1${v.segment_start_sec ? `&start=${Math.floor(v.segment_start_sec)}` : ''}"
-          title="Rakaman Video Kuliah ${v.short_title}"
+          src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(safeEmbedId)}?enablejsapi=1${v.segment_start_sec ? `&start=${Math.floor(v.segment_start_sec)}` : ''}"
+          title="Rakaman Video Kuliah ${escapeHtml(v.short_title)}"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
@@ -411,7 +444,7 @@ function renderCeramahPage(v) {
       <div class="content-box">
         <div class="reading-prose">
           <div class="section-origin-row">${originEditorial}</div>
-          <h2>${shortHeading}</h2>
+          <h2>${escapeHtml(shortHeading)}</h2>
           <div class="prose-body">
             ${formatProseParagraphs(v.summary.short, false)}
           </div>
@@ -420,7 +453,7 @@ function renderCeramahPage(v) {
             Pengajaran &amp; Amalan Utama
           </h3>
           <ul class="takeaway-list">
-            ${(v.summary.key_takeaways || []).map(t => `<li class="takeaway-item">${t}</li>`).join('')}
+            ${(v.summary.key_takeaways || []).map(t => `<li class="takeaway-item">${escapeHtml(t)}</li>`).join('')}
           </ul>
         </div>
       </div>
@@ -431,7 +464,7 @@ function renderCeramahPage(v) {
       <div class="content-box">
         <div class="reading-prose">
           <div class="section-origin-row">${originScholar}</div>
-          <h2>${detailedHeading}</h2>
+          <h2>${escapeHtml(detailedHeading)}</h2>
           ${tocHtml}
           <div class="prose-body prose-detailed">
             ${detailedFormatted.html}
@@ -453,15 +486,15 @@ function renderCeramahPage(v) {
           ${topics.map(t => `
             <article class="topic-card">
               <div class="topic-header">
-                <button type="button" class="timestamp-badge" onclick="seekVideo('${t.timestamp}', ${t.start_time})" aria-label="Lompat ke minit ${t.timestamp}">
-                  ⏱ ${t.timestamp}
+                <button type="button" class="timestamp-badge" data-seek-ts="${escapeHtml(t.timestamp)}" data-seek-sec="${Number.isFinite(Number(t.start_time)) ? Math.floor(Number(t.start_time)) : ''}" aria-label="Lompat ke minit ${escapeHtml(t.timestamp)}">
+                  ⏱ ${escapeHtml(t.timestamp)}
                 </button>
-                <h3 style="font-size: var(--font-md); margin-bottom: 0;">${t.title}</h3>
+                <h3 style="font-size: var(--font-md); margin-bottom: 0;">${escapeHtml(t.title)}</h3>
               </div>
-              <p style="color: var(--text-muted); font-size: var(--font-sm); margin-top: 4px; margin-bottom: 0;">${t.summary}</p>
+              <p style="color: var(--text-muted); font-size: var(--font-sm); margin-top: 4px; margin-bottom: 0;">${escapeHtml(t.summary)}</p>
               ${t.key_points && t.key_points.length > 0 ? `
                 <ul style="padding-left: 20px; font-size: var(--font-xs); color: var(--text-soft); margin-top: 6px;">
-                  ${t.key_points.map(kp => `<li>${kp}</li>`).join('')}
+                  ${t.key_points.map(kp => `<li>${escapeHtml(kp)}</li>`).join('')}
                 </ul>
               ` : ''}
             </article>
@@ -494,15 +527,25 @@ function renderCeramahPage(v) {
         <div class="glosari-grid">
           ${terminology.map(term => `
             <div class="term-card">
-              <span class="term-badge">${term.category}</span>
-              <h3 style="font-size: var(--font-md); margin-bottom: 4px;">${term.term}</h3>
-              <p style="color: var(--text-muted); font-size: var(--font-sm); margin-bottom: 0;">${term.explanation}</p>
+              <span class="term-badge">${escapeHtml(term.category)}</span>
+              <h3 style="font-size: var(--font-md); margin-bottom: 4px;">${escapeHtml(term.term)}</h3>
+              <p style="color: var(--text-muted); font-size: var(--font-sm); margin-bottom: 0;">${escapeHtml(term.explanation)}</p>
             </div>
           `).join('')}
         </div>
       </div>
     </div>
   `;
+
+  // Delegated click handler for timestamp seek buttons (CSP-safe, no inline onclick)
+  container.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-seek-ts]');
+    if (!btn) return;
+    const ts = btn.dataset.seekTs || '';
+    const secAttr = btn.dataset.seekSec;
+    const sec = secAttr !== undefined && secAttr !== '' ? Number(secAttr) : undefined;
+    window.seekVideo(ts, sec);
+  });
 
   // Setup Tabs & WAI-ARIA Roving Keyboard Navigation
   const tabBtns = container.querySelectorAll('.tab-btn');

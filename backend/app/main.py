@@ -1,7 +1,7 @@
 import os
 import json
 from pathlib import Path
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,10 +20,19 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "HEAD", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
 
 # API Endpoints
 @app.get("/api/videos")
@@ -151,13 +160,30 @@ def get_dictionary_terms():
             return json.load(f)
     return {"terms": []}
 
-# Frontend Static Files & Folders (Matches GitHub Pages structure)
+# Frontend Static Files & Folders (Matches GitHub Pages structure, exposing only public assets)
 if (BASE_DIR / "css").exists():
     app.mount("/css", StaticFiles(directory=str(BASE_DIR / "css")), name="css")
 if (BASE_DIR / "js").exists():
     app.mount("/js", StaticFiles(directory=str(BASE_DIR / "js")), name="js")
-if (BASE_DIR / "data").exists():
-    app.mount("/data", StaticFiles(directory=str(BASE_DIR / "data")), name="data")
+if (BASE_DIR / "data" / "summaries").exists():
+    app.mount("/data/summaries", StaticFiles(directory=str(BASE_DIR / "data" / "summaries")), name="data-summaries")
+
+PUBLIC_DATA_FILES = {
+    "videos.json",
+    "stats.json",
+    "search_index.json",
+    "dalil_index.json",
+    "pathways.json",
+}
+
+@app.get("/data/{filename}")
+def serve_public_data_file(filename: str):
+    if filename not in PUBLIC_DATA_FILES:
+        raise HTTPException(status_code=404, detail="Not found")
+    target = BASE_DIR / "data" / filename
+    if not target.exists():
+        raise HTTPException(status_code=404, detail="Not found")
+    return FileResponse(str(target), media_type="application/json")
 
 @app.get("/")
 @app.get("/index.html")
@@ -168,3 +194,16 @@ def serve_index():
 @app.get("/ceramah.html")
 def serve_ceramah():
     return FileResponse(str(BASE_DIR / "ceramah.html"))
+
+@app.get("/dalil")
+@app.get("/dalil.html")
+def serve_dalil():
+    return FileResponse(str(BASE_DIR / "dalil.html"))
+
+@app.get("/manifest.json")
+def serve_manifest():
+    return FileResponse(str(BASE_DIR / "manifest.json"), media_type="application/manifest+json")
+
+@app.get("/sw.js")
+def serve_sw():
+    return FileResponse(str(BASE_DIR / "sw.js"), media_type="application/javascript")

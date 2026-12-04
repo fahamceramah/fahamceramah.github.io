@@ -12,6 +12,8 @@
   <meta property="og:description" id="og-desc" content="Ringkasan bertulis kuliah pengajian agama Bahasa Melayu yang mesra akses.">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#065f46">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="css/main.css?v=20261203f">
   <link rel="stylesheet" href="css/accessibility.css?v=20261203f">
@@ -37,7 +39,7 @@
           <span id="dark-mode-icon" aria-hidden="true">🌙</span>
           <span id="dark-mode-label">Gelap</span>
         </button>
-        <button type="button" class="nav-link hide-on-xs" id="btn-print-top" onclick="window.print()" title="Cetak atau Simpan PDF" style="background: none; border: 1px solid var(--border-subtle); cursor: pointer;">
+        <button type="button" class="nav-link hide-on-xs" id="btn-print-top" title="Cetak atau Simpan PDF" style="background: none; border: 1px solid var(--border-subtle); cursor: pointer;">
           🖨️ <span style="margin-left: 4px;">Cetak / PDF</span>
         </button>
       </div>
@@ -116,7 +118,7 @@
       <span>Eksport</span>
     </button>
 
-    <button type="button" class="bottom-control-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Kembali ke atas halaman">
+    <button type="button" class="bottom-control-btn" id="btn-scroll-top" aria-label="Kembali ke atas halaman">
       <span style="font-size: 15px;">▲</span>
       <span>Ke Atas</span>
     </button>
@@ -184,7 +186,7 @@
   <script src="js/collections.js?v=20261203f"></script>
   <script src="js/integrity.js?v=20261203f"></script>
   <script src="js/learning.js?v=20261203f"></script>
-  <script src="js/api.js?v=20261203f"></script>
-  <script src="js/ceramah.js?v=20261203f"></script>
+  <script src="js/api.js?v=20261204a"></script>
+  <script src="js/ceramah.js?v=20261204a"></script>
 </body>
 </html>

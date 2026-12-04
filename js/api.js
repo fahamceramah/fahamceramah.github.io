@@ -29,6 +29,9 @@ const API = {
   },
 
   async getVideoDetail(videoId) {
+    if (!videoId || !/^[A-Za-z0-9_-]{3,64}$/.test(String(videoId))) {
+      return { status: 'error', video: null };
+    }
     // 1. Try static summary file (GitHub Pages)
     try {
       const res = await fetch(`data/summaries/${encodeURIComponent(videoId)}.json`);
