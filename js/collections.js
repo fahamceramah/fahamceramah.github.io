@@ -30,6 +30,30 @@
       disclaimerMd: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Syarah Kitab Riyadush Shalihin yang diringkaskan di sini adalah milik **Ustaz Dr. Firanda Andirja, Lc., M.A.** dan seluruh pasukan penerbitan beliau (**Firanda Andirja Official / Bekal Islam**). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu semata-mata untuk memudahkan capaian ilmu, rujukan pendidikan, serta manfaat golongan pekak dan sukar mendengar.',
       matchVideo: (v) => (v.series_name || '') === 'Kitab Riyadush Shalihin'
     },
+    'qarni-kewangan': {
+      id: 'qarni-kewangan',
+      seriesName: '40 Ayat Tadabbur Kewangan Islam',
+      shortLabel: 'Tadabbur Kewangan Islam',
+      bookTitle: '40 Ayat Tadabbur Kewangan Islam',
+      scholar: 'Ustaz Ahmad Al-Qarni Bin Edrus',
+      scholarShort: 'Ustaz Ahmad Al-Qarni',
+      rightsHolder: 'Suara Sunnah / Ustaz Ahmad Al-Qarni Bin Edrus',
+      permissionStatus: 'verification_required',
+      badge: 'Tadabbur Al-Quran & Muamalat',
+      location: 'Perlis (Rakaman Suara Sunnah)',
+      title: '40 Ayat Tadabbur Kewangan Islam',
+      shortDescription: 'Tadabbur mendalam ayat-ayat Al-Quran berkaitan pengurusan harta, rezeki, riba, zakat, infaq, hutang dan fiqh muamalat.',
+      subtitle: 'Ringkasan bertulis mendalam (10–15 minit bacaan setiap siri) kuliah kitab 40 Ayat Tadabbur Kewangan Islam oleh <strong>Ustaz Ahmad Al-Qarni Bin Edrus</strong> (rakaman Suara Sunnah). Diformat khusus untuk memudahkan pembacaan golongan pekak, sukar mendengar, dan rujukan pencinta ilmu.',
+      placeholder: 'Cari ayat atau topik kewangan (contoh: riba, zakat, infaq, hutang, rezeki, harta, sedekah, muamalat)...',
+      heading: 'Senarai Siri 40 Ayat Tadabbur Kewangan Islam',
+      dalilLabel: 'Al-Quran & Hadis Muamalat',
+      detailedHeadingPrefix: 'Huraian Mendalam Tadabbur Al-Quran & Kewangan Islam',
+      shortHeading: 'Ringkasan Eksekutif & Intipati Tadabbur',
+      about: '<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, hadis, dan huraian tadabbur kewangan Islam diekstrak secara setia daripada rakaman audio asal penyampaian Ustaz Ahmad Al-Qarni Bin Edrus tanpa sebarang rekaan atau tokok tambah dalil.',
+      disclaimerHtml: 'Semua rakaman video kuliah asal yang diringkaskan di laman ini adalah hasil usaha dakwah pihak <strong>Suara Sunnah</strong> dan penyampaian <strong>Ustaz Ahmad Al-Qarni Bin Edrus</strong>. FahamCeramah hanya menyediakan ringkasan bertulis mendalam dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah mereka.',
+      disclaimerMd: 'Semua rakaman video kuliah asal yang diringkaskan di sini adalah hasil usaha dakwah pihak **Suara Sunnah** dan penyampaian **Ustaz Ahmad Al-Qarni Bin Edrus**. FahamCeramah hanya menyediakan ringkasan bertulis mendalam dalam Bahasa Melayu semata-mata untuk memudahkan capaian ilmu, rujukan pendidikan, serta manfaat golongan pekak dan sukar mendengar.',
+      matchVideo: (v) => (v.series_name || '') === '40 Ayat Tadabbur Kewangan Islam'
+    },
     'nasaie-solat': {
       id: 'nasaie-solat',
       seriesName: 'Daurah Kitab Solat (Sahih Muslim)',
@@ -128,11 +152,13 @@
         const sn = (v.series_name || '');
         if (sn === 'Bulughul Maram') return true;
         return sn !== 'Kitab Riyadush Shalihin' &&
+               sn !== '40 Ayat Tadabbur Kewangan Islam' &&
                sn !== 'Daurah Kitab Solat (Sahih Muslim)' &&
                sn !== 'Tafsir Al-Fatihah & Al-Baqarah' &&
                sn !== 'Tafsir Juz Amma' &&
                !(v.speaker || '').toLowerCase().includes('firanda') &&
-               !(v.speaker || '').toLowerCase().includes('nasaie');
+               !(v.speaker || '').toLowerCase().includes('nasaie') &&
+               !(v.speaker || '').toLowerCase().includes('qarni');
       }
     }
   };
