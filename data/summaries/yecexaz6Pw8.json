@@ -84,8 +84,7 @@
       "summary": "Sesi interaksi bersama jemaah menjawab persoalan berkaitan tajuk solat sunat dan penutup majlis.",
       "key_points": [
         "Jawapan kepada persoalan jemaah",
-        "Rumusan keseluruhan kuliah",
-        "Tasbih kaffarah dan surah Al-Asr"
+        "Rumusan keseluruhan kuliah"
       ]
     }
   ],
@@ -118,5 +117,7 @@
       "explanation": "Sesuatu hukum atau ibadah yang terikat dengan syarat, masa, atau sifat tertentu."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 431,
+  "reading_time_min": 3
 }

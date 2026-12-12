@@ -27,7 +27,6 @@
       "title": "Mukaddimah dan Pengenalan Kitab",
       "summary": "Dr. MAZA memulakan kuliah dengan mukaddimah, memuji Allah SWT, berselawat ke atas Nabi SAW, dan memberi pengenalan ringkas mengenai bab yang akan dibaca daripada kitab Bulughul Maram.",
       "key_points": [
-        "Puji-pujian kepada Allah SWT dan selawat Nabi SAW",
         "Kepentingan mempelajari kitab-kitab hadis muktabar",
         "Pengenalan kepada tajuk perbincangan siri 133"
       ]
@@ -72,8 +71,7 @@
       "summary": "Sesi interaksi bersama jemaah dan penutup majlis ilmu dengan rumusan penting.",
       "key_points": [
         "Jawapan kepada persoalan jemaah berkaitan amal ibadah",
-        "Nasihat penutup agar mengamalkan sunnah Nabi SAW",
-        "Tasbih kaffarah dan surah Al-Asr"
+        "Nasihat penutup agar mengamalkan sunnah Nabi SAW"
       ]
     }
   ],
@@ -106,5 +104,7 @@
       "explanation": "Teks utama bagi sesuatu hadis yang mengandungi sabda Nabi SAW atau perbuatannya."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 420,
+  "reading_time_min": 3
 }

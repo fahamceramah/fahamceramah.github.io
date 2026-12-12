@@ -67,8 +67,7 @@
       "title": "Sesi Soal Jawab dan Penutup",
       "summary": "Sesi interaksi bersama jemaah menjawab persoalan berkaitan fiqh solat Jumaat dan penutup majlis.",
       "key_points": [
-        "Jawapan kepada permasalahan fiqh semasa",
-        "Rumusan dan doa penutup majlis"
+        "Jawapan kepada permasalahan fiqh semasa"
       ]
     }
   ],
@@ -116,5 +115,7 @@
       "explanation": "Golongan yang telah baligh atau bermimpi basah."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 375,
+  "reading_time_min": 2
 }

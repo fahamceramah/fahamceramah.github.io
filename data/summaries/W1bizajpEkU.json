@@ -78,8 +78,7 @@
       "title": "Soal Jawab dan Penutup",
       "summary": "Sesi interaksi bersama para jemaah dan rumusan penutup kuliah oleh Dr. MAZA.",
       "key_points": [
-        "Jawapan kepada persoalan jemaah berkaitan isu bacaan dalam solat berjemaah.",
-        "Penutup majlis dengan tasbih kaffarah dan surah al-Asr."
+        "Jawapan kepada persoalan jemaah berkaitan isu bacaan dalam solat berjemaah."
       ]
     }
   ],
@@ -122,5 +121,7 @@
       "explanation": "Berhenti sebentar tanpa bernafas di antara bacaan dalam solat."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 484,
+  "reading_time_min": 3
 }

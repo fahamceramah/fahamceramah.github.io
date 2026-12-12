@@ -66,8 +66,7 @@
       "title": "Penutup dan Rumusan Majlis",
       "summary": "Kesimpulan keseluruhan kuliah serta peringatan untuk mengamalkan ilmu yang dipelajari.",
       "key_points": [
-        "Rumusan isi penting pengajian.",
-        "Doa penutup majlis."
+        "Rumusan isi penting pengajian."
       ]
     }
   ],
@@ -100,5 +99,7 @@
       "explanation": "Para ahli fekah atau sarjana Islam yang pakar dalam bidang hukum syarak."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 250,
+  "reading_time_min": 2
 }

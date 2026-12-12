@@ -67,8 +67,7 @@
       "title": "Sesi Soal Jawab dan Penutup",
       "summary": "Sesi interaksi bersama para jemaah menjawab persoalan berkaitan tatacara zikir dan penutup majlis ilmu.",
       "key_points": [
-        "Jawapan kepada persoalan hukum semasa",
-        "Rumusan dan doa penutup majlis"
+        "Jawapan kepada persoalan hukum semasa"
       ]
     }
   ],
@@ -101,5 +100,7 @@
       "explanation": "Perbuatan atau bacaan secara perlahan atau di dalam hati."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 350,
+  "reading_time_min": 2
 }

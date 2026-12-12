@@ -84,8 +84,7 @@
       "summary": "Sesi interaksi menjawab persoalan jemaah berkaitan permasalahan Solat Jumaat dan rumusan majlis ilmu.",
       "key_points": [
         "Menjawab persoalan musafir yang hendak solat Jumaat",
-        "Isu keuzuran yang membolehkan ketinggalan Solat Jumaat",
-        "Tasbih dan doa penutup majlis"
+        "Isu keuzuran yang membolehkan ketinggalan Solat Jumaat"
       ]
     }
   ],
@@ -138,5 +137,7 @@
       "explanation": "Haiwan sembelihan korban jenis unta."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 502,
+  "reading_time_min": 3
 }

@@ -86,7 +86,7 @@
       "start_time": 4400,
       "timestamp": "73:20",
       "title": "Penutup dan Soal Jawab",
-      "summary": "Sesi penutup kuliah dan rumusan ringkas oleh Dr. MAZA berserta doa penutup majlis.",
+      "summary": "Sesi penutup kuliah dan rumusan ringkas oleh Dr. MAZA.",
       "key_points": [
         "Rumusan keseluruhan kuliah Sifat Solat Nabi siri 182.",
         "Penutup majlis ilmu."
@@ -142,5 +142,7 @@
       "explanation": "Proses memilih pandangan atau dalil yang lebih kuat dan rajih apabila berlaku percanggahan pandangan ulama."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 570,
+  "reading_time_min": 3
 }

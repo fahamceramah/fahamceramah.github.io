@@ -27,7 +27,6 @@
       "title": "Muqaddimah dan Pengenalan Kitab",
       "summary": "Mukaddimah kuliah oleh Dr. MAZA dan pengenalan kepada bab solat sunat dalam Kitab Bulughul Maram.",
       "key_points": [
-        "Puji-pujian kepada Allah SWT dan selawat ke atas Nabi SAW",
         "Kepentingan mempelajari sifat solat Nabi SAW",
         "Pengenalan tajuk solat sunat mutlak"
       ]
@@ -72,8 +71,7 @@
       "summary": "Perbincangan interaktif bersama jemaah menjawab persoalan berkaitan fiqh solat sunat.",
       "key_points": [
         "Jawapan kepada persoalan jemaah",
-        "Rumusan majlis ilmu",
-        "Doa penutup majlis"
+        "Rumusan majlis ilmu"
       ]
     }
   ],
@@ -111,5 +109,7 @@
       "explanation": "Proses memilih pandangan yang lebih kuat dalilnya apabila berlaku percanggahan pandangan."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 374,
+  "reading_time_min": 2
 }

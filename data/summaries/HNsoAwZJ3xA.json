@@ -27,7 +27,6 @@
       "title": "Mukaddimah dan Pengenalan Bab",
       "summary": "Dr. MAZA memulakan kuliah dengan mukaddimah, memuji Allah s.w.t., selawat ke atas Nabi s.w.a., dan memperkenalkan tajuk baharu dalam Kitab Bulughul Maram.",
       "key_points": [
-        "Puji-pujian kepada Allah dan selawat Nabi",
         "Penerangan ringkas mengenai kepentingan mematuhi adab di dalam masjid"
       ]
     },
@@ -77,8 +76,7 @@
       "title": "Penutup dan Kesimpulan Kuliah",
       "summary": "Rumusan keseluruhan kuliah dan peringatan akhir daripada Dr. MAZA kepada para pendengar.",
       "key_points": [
-        "Ringkasan isi penting bab",
-        "Doa penutup majlis ilmu"
+        "Ringkasan isi penting bab"
       ]
     }
   ],
@@ -121,5 +119,7 @@
       "explanation": "Proses memilih pandangan yang lebih kuat dalilnya dalam kalangan pandangan ulama."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 413,
+  "reading_time_min": 3
 }

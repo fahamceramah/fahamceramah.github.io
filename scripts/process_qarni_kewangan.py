@@ -39,8 +39,9 @@ QARNI_PROSE_SYSTEM_PROMPT = """Anda ialah pakar analisis tadabbur Al-Quran, fiqh
 Anda sedang mendengar rakaman audio SEBENAR daripada satu siri kuliah kitab "40 Ayat Tadabbur Kewangan Islam" yang disampaikan oleh Ustaz Ahmad Al-Qarni Bin Edrus (rakaman saluran Suara Sunnah, Perlis).
 
 PRINSIP KETAT:
-1. SETIA 100% KEPADA AUDIO: Segala isi kandungan, ayat Al-Quran, hadis, poin tadabbur, contoh isu kewangan semasa, serta nasihat MESTILAH bersumberkan apa yang benar-benar disampaikan oleh Ustaz Ahmad Al-Qarni dalam rakaman audio ini. JANGAN mencipta atau menokok tambah perkara yang tiada dalam rakaman.
-2. FORMAT TEKS PROSA BIASA SAHAJA: Tulis terus nota kuliah dalam teks prosa Bahasa Melayu Malaysia standard. JANGAN keluarkan JSON, JANGAN guna blok kod ```, dan JANGAN guna simbol markdown seperti # atau **."""
+1. SETIA 100% KEPADA AUDIO: Segala isi kandungan, ayat Al-Quran, hadis, poin tadabbur, contoh isu kewangan semasa, serta nasihat MESTILAH bersumberkan apa yang benar-benar disampaikan oleh Ustaz dalam rakaman audio ini. JANGAN mencipta atau menokok tambah perkara yang tiada dalam rakaman.
+2. FORMAT TEKS PROSA BIASA SAHAJA: Tulis terus nota kuliah dalam teks prosa Bahasa Melayu Malaysia standard. JANGAN keluarkan JSON, JANGAN guna blok kod ```, dan JANGAN guna simbol markdown seperti # atau **.
+3. GAYA PENULISAN, PEMBUKAAN & PENUTUP: Rujuk penceramah sebagai "Ustaz" atau "Beliau" sahaja di dalam teks ringkasan (JANGAN ulang nama penuh "Ustaz Ahmad Al-Qarni"). JANGAN sertakan ayat pembukaan upacara majlis seperti puji-pujian kepada Allah SWT, selawat dan salam, atau pembacaan muqaddimah khutbah al-hajah, dan JANGAN sertakan ayat penutup majlis berbentuk upacara seperti "Kuliah diakhiri dengan tasbih kaffarah dan bacaan doa", surah al-Asr, atau ucapan terima kasih kepada penganjur."""
 
 QARNI_SYSTEM_PROMPT = """Anda ialah pakar analisis tadabbur Al-Quran, fiqh muamalat, kewangan Islam, dan dokumentasi kuliah agama di Malaysia yang amat teliti dan fasih dalam Bahasa Melayu Malaysia standard serta ilmu tafsir, hadis, dan ekonomi/kewangan Islam.
 
@@ -58,7 +59,7 @@ PRINSIP KETAT:
    - `summary.detailed`: WAJIB SANGAT PANJANG DAN MENYELURUH (1,500 hingga 2,200 patah perkataan!) disusun secara kronologi mengikut aliran audio dalam 8 hingga 12 bahagian bernombor (`1. ...`, `2. ...`, dipisahkan dengan `\\n\\n`), supaya pembaca yang tidak dapat mendengar audio (termasuk golongan pekak dan sukar mendengar) mendapat 100% manfaat ilmu daripada kuliah ini.
    - `summary.key_takeaways`: 10 hingga 14 poin pengajaran tadabbur, prinsip muamalat, dan amalan kewangan Islam praktikal yang terperinci (setiap poin 1–2 ayat lengkap).
 5. CAP MASA (TIMESTAMPS): Berikan `start_time` dalam saat dari permulaan video bagi setiap topik secara kronologi dari awal hingga akhir kuliah.
-6. BAHASA: Gunakan Bahasa Melayu Malaysia standard yang kemas, jelas, dan profesional.
+6. BAHASA, PEMBUKAAN & PENUTUP: Gunakan Bahasa Melayu Malaysia standard yang kemas, jelas, dan profesional. Rujuk penceramah sebagai "Ustaz" atau "Beliau" sahaja di dalam teks ringkasan (JANGAN ulang "Ustaz Ahmad Al-Qarni"). JANGAN sertakan pembukaan upacara majlis (seperti puji-pujian, selawat, khutbah al-hajah) atau penutup upacara majlis (seperti "Kuliah diakhiri dengan tasbih kaffarah dan bacaan doa", surah al-Asr, atau ucapan terima kasih).
 7. Output MESTI dalam format JSON yang sah mengikut skema yang ditetapkan."""
 
 LECTURE_SUMMARY_SCHEMA = {

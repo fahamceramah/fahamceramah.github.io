@@ -79,8 +79,7 @@
       "title": "Soal Jawab dan Penutup",
       "summary": "Sesi interaksi bersama jemaah mengenai persoalan solat dan ringkasan penutup majlis ilmu.",
       "key_points": [
-        "Jawapan kepada persoalan jemaah berkaitan solat.",
-        "Pesanan penutup dan tasbih kaffarah."
+        "Jawapan kepada persoalan jemaah berkaitan solat."
       ]
     }
   ],
@@ -118,5 +117,7 @@
       "explanation": "Teks bagi sesebuah hadis yang mengandungi sabda Nabi SAW."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 430,
+  "reading_time_min": 3
 }

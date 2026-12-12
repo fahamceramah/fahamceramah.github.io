@@ -88,8 +88,7 @@
       "title": "Soal Jawab dan Penutup",
       "summary": "Sesi soal jawab bersama jemaah berkaitan isu-isu semasa solat Jumaat dan penutup majlis.",
       "key_points": [
-        "Jawapan kepada persoalan musafir solat Jumaat.",
-        "Tasbih kafarah dan doa penutup majlis."
+        "Jawapan kepada persoalan musafir solat Jumaat."
       ]
     }
   ],
@@ -142,5 +141,7 @@
       "explanation": "Amalan solat sunat yang dilakukan selepas menunaikan solat fardhu."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 474,
+  "reading_time_min": 3
 }

@@ -27,7 +27,6 @@
       "title": "Mukaddimah dan Pengenalan Kitab",
       "summary": "Dr. MAZA memulakan kuliah dengan mukaddimah, memuji Allah SWT, berselawat ke atas Nabi SAW, serta memperkenalkan bab baru dalam Kitab Bulughul Maram berkaitan pensucian khuf.",
       "key_points": [
-        "Puji-pujian kepada Allah SWT dan selawat Nabi SAW",
         "Kepentingan mempelajari ilmu fiqh muamalat dan ibadat",
         "Pengenalan kepada tajuk pensucian najis pada khuf"
       ]
@@ -83,8 +82,7 @@
       "summary": "Sesi penutup kuliah serta rumusan keseluruhan pengajaran dan pesanan ringkas kepada jemaah yang hadir.",
       "key_points": [
         "Rumusan isi penting kuliah",
-        "Nasihat mengamalkan sunnah dengan ilmu",
-        "Doa penutup majlis"
+        "Nasihat mengamalkan sunnah dengan ilmu"
       ]
     }
   ],
@@ -122,5 +120,7 @@
       "explanation": "Suci lagi menyucikan."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 416,
+  "reading_time_min": 3
 }

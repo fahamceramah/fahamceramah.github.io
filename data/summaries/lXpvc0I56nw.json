@@ -89,8 +89,7 @@
       "title": "Sesi Soal Jawab dan Penutup",
       "summary": "Perbincangan persoalan ikhtilaf mazhab dan kesimpulan majlis ilmu.",
       "key_points": [
-        "Menjawab persoalan jemaah berkaitan hukum fiqh semasa.",
-        "Rumusan dan doa penutup majlis."
+        "Menjawab persoalan jemaah berkaitan hukum fiqh semasa."
       ]
     }
   ],
@@ -128,5 +127,7 @@
       "explanation": "Teks utama bagi sesuatu hadis yang mengandungi isi atau sabda Nabi SAW."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 427,
+  "reading_time_min": 3
 }

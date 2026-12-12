@@ -81,11 +81,10 @@
       "start_time": 2700,
       "timestamp": "45:00",
       "title": "Sesi Soal Jawab dan Penutup",
-      "summary": "Sesi interaksi bersama jemaah menjawab persoalan berkaitan bacaan makmum dan kesilapan lazim dalam solat, diakhiri dengan tasbih kaffarah.",
+      "summary": "",
       "key_points": [
         "Menjawab persoalan jemaah tentang makmum yang terlupa membaca Al-Fatihah",
-        "Rumusan penting majlis ilmu",
-        "Doa penutup majlis"
+        "Rumusan penting majlis ilmu"
       ]
     }
   ],
@@ -123,5 +122,7 @@
       "explanation": "Proses memilih pandangan atau dalil yang lebih kuat dan rajih apabila berlaku percanggahan pandangan di kalangan para mujtahid."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 508,
+  "reading_time_min": 3
 }

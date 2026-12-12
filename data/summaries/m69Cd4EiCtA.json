@@ -28,7 +28,6 @@
       "title": "Mukaddimah dan Pengenalan Kitab",
       "summary": "Pembukaan majlis ilmu pengajian Bulughul Maram oleh Dr. MAZA serta pengenalan kepada bab yang akan dibahaskan.",
       "key_points": [
-        "Puji-pujian kepada Allah dan selawat ke atas Nabi SAW",
         "Pentingnya menuntut ilmu melalui pembacaan kitab turath",
         "Pengenalan kepada tajuk larangan solat menghadap kubur"
       ]
@@ -107,5 +106,7 @@
       "explanation": "Rangkaian perawi yang menyampaikan sesuatu matan hadis daripada generasi ke generasi."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 384,
+  "reading_time_min": 2
 }

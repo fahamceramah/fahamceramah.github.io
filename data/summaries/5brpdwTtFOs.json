@@ -77,8 +77,7 @@
       "title": "Sesi Soal Jawab dan Penutup",
       "summary": "Perbincangan ringkas menjawab persoalan jemaah berkaitan isu-isu fiqh solat berjemaah dan penutup majlis.",
       "key_points": [
-        "Menjawab persoalan berkaitan keuzuran solat berjemaah",
-        "Doa penutup majlis ilmu"
+        "Menjawab persoalan berkaitan keuzuran solat berjemaah"
       ]
     }
   ],
@@ -116,5 +115,7 @@
       "explanation": "Proses memilih pandangan atau dalil yang lebih kuat apabila berlaku percanggahan."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 401,
+  "reading_time_min": 3
 }

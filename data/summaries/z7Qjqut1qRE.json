@@ -77,8 +77,7 @@
       "title": "Penutup dan Rumusan Kuliah",
       "summary": "Kesimpulan keseluruhan bab dan penutup majlis oleh Dr. MAZA.",
       "key_points": [
-        "Ringkasan amal praktikal untuk solat harian.",
-        "Doa penutup majlis."
+        "Ringkasan amal praktikal untuk solat harian."
       ]
     }
   ],
@@ -116,5 +115,7 @@
       "explanation": "Solat yang bacaannya dilafazkan secara kuat atau nyaring."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 424,
+  "reading_time_min": 3
 }

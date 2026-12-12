@@ -85,8 +85,7 @@
       "summary": "Rumusan keseluruhan kuliah dan jawapan kepada persoalan jemaah berkaitan isu solat berjemaah semasa.",
       "key_points": [
         "Ringkasan isi penting kuliah",
-        "Nasihat amal kepada para jemaah",
-        "Doa penutup majlis"
+        "Nasihat amal kepada para jemaah"
       ]
     }
   ],
@@ -124,5 +123,7 @@
       "explanation": "Amalan sunat yang sangat dituntut oleh syarak dan kerap diamalkan oleh Nabi SAW."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 498,
+  "reading_time_min": 3
 }

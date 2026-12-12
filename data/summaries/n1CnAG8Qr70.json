@@ -95,8 +95,7 @@
       "summary": "Sesi interaksi bersama jemaah menjawab persoalan fiqh semasa berkaitan solat Jumaat dan penutup majlis.",
       "key_points": [
         "Jawapan kepada persoalan makmum masbuq solat Jumaat",
-        "Isu bermusafir pada hari Jumaat",
-        "Rumusan dan doa penutup majlis ilmu"
+        "Isu bermusafir pada hari Jumaat"
       ]
     }
   ],
@@ -139,5 +138,7 @@
       "explanation": "Makmum yang terlewat daripada mengikuti imam dari awal rakaat solat."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 529,
+  "reading_time_min": 3
 }

@@ -28,7 +28,6 @@
       "title": "Muqaddimah dan Pengenalan Kitab",
       "summary": "Pembukaan majlis ilmu oleh Dr. MAZA dan pengenalan kepada bab solat sunat mutlak dalam kitab Bulughul Maram.",
       "key_points": [
-        "Puji-pujian kepada Allah dan selawat ke atas Nabi SAW",
         "Kepentingan mendalami sifat solat Nabi secara menyeluruh",
         "Pengenalan tajuk solat sunat mutlak"
       ]
@@ -84,8 +83,7 @@
       "summary": "Perbincangan interaktif menjawab persoalan jemaah dan rumusan majlis ilmu.",
       "key_points": [
         "Jawapan kepada persoalan solat sunat ketika duduk",
-        "Nasihat agar istiqamah dalam amalan sunat",
-        "Doa penutup majlis"
+        "Nasihat agar istiqamah dalam amalan sunat"
       ]
     }
   ],
@@ -123,5 +121,7 @@
       "explanation": "Waktu-waktu yang diharamkan atau dilarang padanya daripada melakukan solat sunat."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 467,
+  "reading_time_min": 3
 }

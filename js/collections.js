@@ -30,6 +30,30 @@
       disclaimerMd: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Syarah Kitab Riyadush Shalihin yang diringkaskan di sini adalah milik **Ustaz Dr. Firanda Andirja, Lc., M.A.** dan seluruh pasukan penerbitan beliau (**Firanda Andirja Official / Bekal Islam**). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu semata-mata untuk memudahkan capaian ilmu, rujukan pendidikan, serta manfaat golongan pekak dan sukar mendengar.',
       matchVideo: (v) => (v.series_name || '') === 'Kitab Riyadush Shalihin'
     },
+    'aam-riyadh': {
+      id: 'aam-riyadh',
+      seriesName: 'Riyadh As-Solihin (Abu Anas Madani)',
+      shortLabel: 'Riyadh As-Solihin',
+      bookTitle: 'Riyadh As-Solihin (Imam An-Nawawi)',
+      scholar: "Dato' Dr. Abdul Basit bin Abdul Rahman (Abu Anas Madani)",
+      scholarShort: 'Dr. Abu Anas Madani',
+      rightsHolder: "Halaqah Abu Anas Madani / Dato' Dr. Abdul Basit bin Abdul Rahman",
+      permissionStatus: 'verification_required',
+      badge: 'Pengajian Syarah Hadis & Akhlak',
+      location: 'Siri 2018–2022 (Halaqah Abu Anas Madani)',
+      title: 'Riyadh As-Solihin (Abu Anas Madani)',
+      shortDescription: 'Syarah mendalam kitab Riyadh As-Solihin (Imam An-Nawawi) merangkumi ikhlas, taubat, sabar, akhlak, adab, solat jenazah dan musafir.',
+      subtitle: "Ringkasan bertulis mendalam (10–15 minit bacaan setiap siri) kuliah kitab Riyadh As-Solihin oleh <strong>Dato' Dr. Abdul Basit bin Abdul Rahman (Abu Anas Madani)</strong> daripada saluran Halaqah Abu Anas Madani. Diformat khusus untuk memudahkan pembacaan golongan pekak, sukar mendengar, dan rujukan pencinta ilmu.",
+      placeholder: 'Cari bab atau hadis (contoh: ikhlas, taubat, sabar, jujur, tawakal, ibu bapa, jenazah, musafir)...',
+      heading: 'Senarai Siri Riyadh As-Solihin (Abu Anas Madani)',
+      dalilLabel: 'Hadis Riyadh As-Solihin & Al-Quran',
+      detailedHeadingPrefix: 'Huraian Mendalam Syarah Riyadh As-Solihin',
+      shortHeading: 'Ringkasan Eksekutif & Intipati Bab',
+      about: "<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, hadis, dan huraian syarah Riyadh As-Solihin diekstrak secara setia daripada rakaman audio asal penyampaian Dato' Dr. Abdul Basit bin Abdul Rahman (Abu Anas Madani) tanpa sebarang rekaan atau tokok tambah dalil.",
+      disclaimerHtml: "Semua rakaman video kuliah asal yang diringkaskan di laman ini adalah hasil usaha dakwah pihak <strong>Halaqah Abu Anas Madani</strong> dan penyampaian <strong>Dato' Dr. Abdul Basit bin Abdul Rahman (Abu Anas Madani)</strong>. FahamCeramah hanya menyediakan ringkasan bertulis mendalam dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah mereka.",
+      disclaimerMd: "Semua rakaman video kuliah asal yang diringkaskan di sini adalah hasil usaha dakwah pihak **Halaqah Abu Anas Madani** dan penyampaian **Dato' Dr. Abdul Basit bin Abdul Rahman (Abu Anas Madani)**. FahamCeramah hanya menyediakan ringkasan bertulis mendalam dalam Bahasa Melayu semata-mata untuk memudahkan capaian ilmu, rujukan pendidikan, serta manfaat golongan pekak dan sukar mendengar.",
+      matchVideo: (v) => (v.series_name || '') === 'Riyadh As-Solihin (Abu Anas Madani)'
+    },
     'qarni-kewangan': {
       id: 'qarni-kewangan',
       seriesName: '40 Ayat Tadabbur Kewangan Islam',
@@ -152,13 +176,15 @@
         const sn = (v.series_name || '');
         if (sn === 'Bulughul Maram') return true;
         return sn !== 'Kitab Riyadush Shalihin' &&
+               sn !== 'Riyadh As-Solihin (Abu Anas Madani)' &&
                sn !== '40 Ayat Tadabbur Kewangan Islam' &&
                sn !== 'Daurah Kitab Solat (Sahih Muslim)' &&
                sn !== 'Tafsir Al-Fatihah & Al-Baqarah' &&
                sn !== 'Tafsir Juz Amma' &&
                !(v.speaker || '').toLowerCase().includes('firanda') &&
                !(v.speaker || '').toLowerCase().includes('nasaie') &&
-               !(v.speaker || '').toLowerCase().includes('qarni');
+               !(v.speaker || '').toLowerCase().includes('qarni') &&
+               !(v.speaker || '').toLowerCase().includes('abu anas');
       }
     }
   };

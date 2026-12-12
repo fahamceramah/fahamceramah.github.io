@@ -77,8 +77,7 @@
       "title": "Sesi Soal Jawab dan Penutup",
       "summary": "Sesi interaksi bersama jemaah dan rumusan keseluruhan kuliah oleh Dr. MAZA.",
       "key_points": [
-        "Jawapan kepada persoalan khusus berkaitan iqamah dan solat berjemaah.",
-        "Doa penutup majlis."
+        "Jawapan kepada persoalan khusus berkaitan iqamah dan solat berjemaah."
       ]
     }
   ],
@@ -116,5 +115,7 @@
       "explanation": "Takbir permulaan yang mengharamkan perbuatan-perbuatan lain di luar solat."
     }
   ],
-  "faq": []
+  "faq": [],
+  "word_count": 428,
+  "reading_time_min": 3
 }
