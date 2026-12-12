@@ -6,30 +6,6 @@
   'use strict';
 
   const COLLECTIONS = {
-    'firanda-riyadush': {
-      id: 'firanda-riyadush',
-      seriesName: 'Kitab Riyadush Shalihin',
-      shortLabel: 'Kitab Riyadush Shalihin',
-      bookTitle: 'Riyadush Shalihin (Imam An-Nawawi)',
-      scholar: 'Ustaz Dr. Firanda Andirja, Lc., M.A.',
-      scholarShort: 'Dr. Firanda Andirja',
-      rightsHolder: 'Ustaz Dr. Firanda Andirja, Lc., M.A. (Firanda Andirja Official / Bekal Islam)',
-      permissionStatus: 'verification_required',
-      badge: 'Pengajian Syarah Hadis & Akhlak',
-      location: 'Bahagian 1 & 2 (Bermula Bab 1) • Bacaan Mendalam > 5 Minit',
-      title: 'Kitab Riyadush Shalihin (Imam An-Nawawi)',
-      shortDescription: 'Syarah kitab himpunan hadis akhlak, ikhlas, niat, taubat, sabar, dan adab Islam oleh Imam An-Nawawi.',
-      subtitle: 'Ringkasan bertulis mendalam (>5 minit bacaan) kuliah Syarah Kitab Riyadush Shalihin bermula dari Bab 1 (Ikhlas & Niat), Taubat, Sabar, Akhlak Mulia hingga Adab Islam dalam Bahasa Melayu oleh <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> Diformat khusus untuk memudahkan pembacaan golongan pekak, sukar mendengar, dan rujukan pencinta ilmu.',
-      placeholder: 'Cari bab atau topik (contoh: ikhlas, niat, taubat, sabar, jujur, tawakal, ibu bapa, akhlak, adab makan)...',
-      heading: 'Senarai Siri Kitab Riyadush Shalihin (Bahagian 1 & 2)',
-      dalilLabel: 'Bacaan > 5 Minit • Al-Quran & Hadis',
-      detailedHeadingPrefix: 'Huraian Syarah Hadis & Tazkiyatun Nafs',
-      shortHeading: 'Ringkasan Eksekutif & Intipati Bab',
-      about: '<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, hadis, dan huraian syarah diekstrak secara setia daripada penyampaian Ustaz Dr. Firanda Andirja, Lc., M.A. serta kitab syarah Riyadush Shalihin muktabar tanpa sebarang rekaan atau tokok tambah dalil.',
-      disclaimerHtml: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Syarah Kitab Riyadush Shalihin yang diringkaskan di laman ini adalah milik <strong>Ustaz Dr. Firanda Andirja, Lc., M.A.</strong> dan seluruh barisan pasukan penerbitan beliau (<strong>Firanda Andirja Official / Bekal Islam</strong>). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah Ustaz Dr. Firanda Andirja dan pasukan beliau.',
-      disclaimerMd: 'Hak cipta dan pemilikan penuh bagi semua rakaman video kuliah asal serta kandungan ilmu Syarah Kitab Riyadush Shalihin yang diringkaskan di sini adalah milik **Ustaz Dr. Firanda Andirja, Lc., M.A.** dan seluruh pasukan penerbitan beliau (**Firanda Andirja Official / Bekal Islam**). FahamCeramah hanya menyediakan ringkasan bertulis dalam Bahasa Melayu semata-mata untuk memudahkan capaian ilmu, rujukan pendidikan, serta manfaat golongan pekak dan sukar mendengar.',
-      matchVideo: (v) => (v.series_name || '') === 'Kitab Riyadush Shalihin'
-    },
     'aam-riyadh': {
       id: 'aam-riyadh',
       seriesName: 'Riyadh As-Solihin (Abu Anas Madani)',
@@ -175,8 +151,7 @@
       matchVideo: (v) => {
         const sn = (v.series_name || '');
         if (sn === 'Bulughul Maram') return true;
-        return sn !== 'Kitab Riyadush Shalihin' &&
-               sn !== 'Riyadh As-Solihin (Abu Anas Madani)' &&
+        return sn !== 'Riyadh As-Solihin (Abu Anas Madani)' &&
                sn !== '40 Ayat Tadabbur Kewangan Islam' &&
                sn !== 'Daurah Kitab Solat (Sahih Muslim)' &&
                sn !== 'Tafsir Al-Fatihah & Al-Baqarah' &&
@@ -189,7 +164,7 @@
     }
   };
 
-  const DEFAULT_COLLECTION_ID = 'firanda-riyadush';
+  const DEFAULT_COLLECTION_ID = 'aam-riyadh';
 
   const CURATED_TOPICS = [
     { id: 'tauhid', label: 'Tauhid', keywords: ['tauhid'] },

@@ -10,10 +10,10 @@
     },
     {
       "id": "pengenalan-riyadush-shalihin",
-      "title": "Pengenalan Kitab Riyadush Shalihin (Ikhlas & Taubat)",
-      "objective": "Membina asas tazkiyatun nafs melalui Bab 1 (Ikhlas & Niat) dan Bab 2 (Taubat) daripada syarah Kitab Riyadush Shalihin.",
-      "collections": ["Kitab Riyadush Shalihin"],
-      "lecture_ids": ["tEUrOm0PMpE", "38haYRdL0xw", "vnr25FKQ5PY", "xbni2DaVnsc", "zXcF3J2k5v0"]
+      "title": "Pengenalan Kitab Riyadh As-Solihin (Ikhlas & Taubat)",
+      "objective": "Membina asas tazkiyatun nafs melalui Muqaddimah, Bab 1 (Ikhlas & Niat) dan Bab 2 (Taubat) daripada syarah Kitab Riyadh As-Solihin.",
+      "collections": ["Riyadh As-Solihin (Abu Anas Madani)"],
+      "lecture_ids": ["vG3EGXNN8fA", "b7F56X4Mm08", "uReoWIYnYao", "4eAirpi9wE0", "k0Vgt5CbFDY"]
     },
     {
       "id": "pengenalan-bulughul-maram",
