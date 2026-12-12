@@ -19,7 +19,10 @@
 
 | Collection ID | Collection Name | Scholar | Original Publisher / Rights Holder | Source Platform | Permission Status | Action Required |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `firanda-riyadush` | Kitab Riyadush Shalihin | Ustaz Dr. Firanda Andirja, Lc., M.A. | Firanda Andirja Official / Bekal Islam | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
+| `aam-riyadh` | Riyadh As-Solihin (Abu Anas Madani) | Dato' Dr. Abdul Basit bin Abdul Rahman (Abu Anas Madani) | Halaqah Abu Anas Madani | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
+| `shamsuri-bm21` | Kitab Bahrul Mazi Jilid 21 | Ustaz Dato' Shamsuri Haji Ahmad | zonkuliah (https://www.youtube.com/@zonkuliah) | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
+| `qarni-kewangan` | 40 Ayat Tadabbur Kewangan Islam | Ustaz Ahmad Al-Qarni Bin Edrus | Suara Sunnah (https://www.youtube.com/@suarasunnah) | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
+| `nasaie-solat` | Daurah Kitab Solat (Sahih Muslim) | Maulana Dr. Nasaie Hanaffie | PROmediaTAJDID | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
 | `firanda-baqarah` | Tafsir Al-Fatihah & Al-Baqarah | Ustaz Dr. Firanda Andirja, Lc., M.A. | Firanda Andirja Official / Bekal Islam | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
 | `firanda` | Tafsir Juz Amma | Ustaz Dr. Firanda Andirja, Lc., M.A. | Firanda Andirja Official / Bekal Islam | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
 | `maza` | Syarah Bulughul Maram | SS Dato' Dr. Mohd Asri Zainul Abidin (Dr. MAZA) | PROmediaTAJDID / Pejabat Mufti Negeri Perlis | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
