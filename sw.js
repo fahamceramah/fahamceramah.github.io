@@ -4,7 +4,7 @@
  * - Uses network-first for HTML and JSON data so updated religious content never remains indefinitely stale.
  * - Caches previously visited lecture summaries on demand (never pre-caches all 518 summaries).
  */
-const CACHE_VERSION = 'fahamceramah-v20261212c';
+const CACHE_VERSION = 'fahamceramah-v20261212d';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -15,7 +15,7 @@ const SHELL_ASSETS = [
   './css/accessibility.css?v=20261203f',
   './css/responsive.css?v=20261203f',
   './js/preferences.js?v=20261203f',
-  './js/collections.js?v=20261212c',
+  './js/collections.js?v=20261212d',
   './js/learning.js?v=20261203f',
   './js/integrity.js?v=20261203f',
   './js/search.js?v=20261203f',
