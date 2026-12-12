@@ -30,6 +30,30 @@
       disclaimerMd: "Semua rakaman video kuliah asal yang diringkaskan di sini adalah hasil usaha dakwah pihak **Halaqah Abu Anas Madani** dan penyampaian **Dato' Dr. Abdul Basit bin Abdul Rahman (Abu Anas Madani)**. FahamCeramah hanya menyediakan ringkasan bertulis mendalam dalam Bahasa Melayu semata-mata untuk memudahkan capaian ilmu, rujukan pendidikan, serta manfaat golongan pekak dan sukar mendengar.",
       matchVideo: (v) => (v.series_name || '') === 'Riyadh As-Solihin (Abu Anas Madani)'
     },
+    'shamsuri-bm21': {
+      id: 'shamsuri-bm21',
+      seriesName: 'Kitab Bahrul Mazi Jilid 21',
+      shortLabel: 'Bahrul Mazi Jilid 21',
+      bookTitle: 'Bahrul Mazi Jilid 21 (Syeikh Muhammad Idris Al-Marbawi)',
+      scholar: "Ustaz Dato' Shamsuri Haji Ahmad",
+      scholarShort: 'Ustaz Shamsuri Ahmad',
+      rightsHolder: "zonkuliah / Ustaz Dato' Shamsuri Haji Ahmad",
+      permissionStatus: 'verification_required',
+      badge: 'Pengajian Kitab Hadis Turath',
+      location: 'Siri 2013–2024 (Rakaman zonkuliah)',
+      title: 'Kitab Bahrul Mazi Jilid 21',
+      shortDescription: 'Syarah mendalam kitab hadis Jawi terkenal Bahrul Mazi Jilid 21 (Syarah Mukhtasar Sahih At-Tirmizi) merangkumi tanda kiamat, syurga, neraka, akidah dan akhlak.',
+      subtitle: "Ringkasan bertulis mendalam (10–15 minit bacaan setiap siri) kuliah kitab Bahrul Mazi Jilid 21 oleh <strong>Ustaz Dato' Shamsuri Haji Ahmad</strong> (rakaman zonkuliah). Diformat khusus untuk memudahkan pembacaan golongan pekak, sukar mendengar, dan rujukan pencinta ilmu.",
+      placeholder: 'Cari tajuk atau topik (contoh: kiamat, neraka, syurga, doa, solat, puasa, haji, sahabat, akhlak)...',
+      heading: 'Senarai Siri Kitab Bahrul Mazi Jilid 21',
+      dalilLabel: 'Hadis At-Tirmizi & Al-Quran',
+      detailedHeadingPrefix: 'Huraian Mendalam Syarah Bahrul Mazi Jilid 21',
+      shortHeading: 'Ringkasan Eksekutif & Intipati Kuliah',
+      about: "<strong>Prinsip Integriti Ilmu:</strong> Aplikasi ini bukanlah penjana fatwa. Segala ringkasan, ayat Al-Quran, hadis, dan huraian kitab Bahrul Mazi Jilid 21 diekstrak secara setia daripada rakaman audio asal penyampaian Ustaz Dato' Shamsuri Haji Ahmad tanpa sebarang rekaan atau tokok tambah dalil.",
+      disclaimerHtml: "Semua rakaman video kuliah asal yang diringkaskan di laman ini adalah hasil usaha dakwah pihak <strong>zonkuliah</strong> dan penyampaian <strong>Ustaz Dato' Shamsuri Haji Ahmad</strong>. FahamCeramah hanya menyediakan ringkasan bertulis mendalam dalam Bahasa Melayu standard, susunan dalil Al-Quran dan hadis, serta carian topik semata-mata untuk memudahkan rujukan dan memberi manfaat bersama kepada semua pencinta ilmu, khususnya golongan pekak dan sukar mendengar. Semoga Allah SWT membalas sebaik-baik ganjaran atas segala usaha dakwah mereka.",
+      disclaimerMd: "Semua rakaman video kuliah asal yang diringkaskan di sini adalah hasil usaha dakwah pihak **zonkuliah** dan penyampaian **Ustaz Dato' Shamsuri Haji Ahmad**. FahamCeramah hanya menyediakan ringkasan bertulis mendalam dalam Bahasa Melayu standard semata-mata untuk memudahkan capaian ilmu, rujukan pendidikan, serta manfaat golongan pekak dan sukar mendengar.",
+      matchVideo: (v) => (v.series_name || '') === 'Kitab Bahrul Mazi Jilid 21'
+    },
     'qarni-kewangan': {
       id: 'qarni-kewangan',
       seriesName: '40 Ayat Tadabbur Kewangan Islam',
@@ -152,6 +176,7 @@
         const sn = (v.series_name || '');
         if (sn === 'Bulughul Maram') return true;
         return sn !== 'Riyadh As-Solihin (Abu Anas Madani)' &&
+               sn !== 'Kitab Bahrul Mazi Jilid 21' &&
                sn !== '40 Ayat Tadabbur Kewangan Islam' &&
                sn !== 'Daurah Kitab Solat (Sahih Muslim)' &&
                sn !== 'Tafsir Al-Fatihah & Al-Baqarah' &&
@@ -159,7 +184,8 @@
                !(v.speaker || '').toLowerCase().includes('firanda') &&
                !(v.speaker || '').toLowerCase().includes('nasaie') &&
                !(v.speaker || '').toLowerCase().includes('qarni') &&
-               !(v.speaker || '').toLowerCase().includes('abu anas');
+               !(v.speaker || '').toLowerCase().includes('abu anas') &&
+               !(v.speaker || '').toLowerCase().includes('shamsuri');
       }
     }
   };
