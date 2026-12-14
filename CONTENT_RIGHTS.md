@@ -20,6 +20,7 @@
 | Collection ID | Collection Name | Scholar | Original Publisher / Rights Holder | Source Platform | Permission Status | Action Required |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `aam-riyadh` | Riyadh As-Solihin (Abu Anas Madani) | Dato' Dr. Abdul Basit bin Abdul Rahman (Abu Anas Madani) | Halaqah Abu Anas Madani | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
+| `aam-azkar` | Al-Azkar An-Nawawi (Abu Anas Madani) | Dato' Dr. Abdul Basit bin Abdul Rahman (Abu Anas Madani) | Halaqah Abu Anas Madani | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
 | `shamsuri-bm21` | Kitab Bahrul Mazi Jilid 21 | Ustaz Dato' Shamsuri Haji Ahmad | zonkuliah (https://www.youtube.com/@zonkuliah) | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
 | `qarni-sunnah` | 1000 Amalan Sunnah Sehari-Hari | Ustaz Ahmad Al-Qarni Bin Edrus | PROmediaTAJDID (https://www.youtube.com/@PROmediaTAJDIDofficial) | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
 | `adli-aqidah` | Aqidah Islam Manhaj Salaf | Ustaz Adli Mohd Saad | PROmediaTAJDID (https://www.youtube.com/@PROmediaTAJDIDofficial) | YouTube | `verification_required` | Request & document written permission for derivative written summaries |
