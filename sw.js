@@ -1,33 +1,44 @@
 /**
- * FahamCeramah Service Worker (Phase 6 — Lightweight PWA)
- * - Caches app shell for offline homepage access.
- * - Uses network-first for HTML and JSON data so updated religious content never remains indefinitely stale.
- * - Caches previously visited lecture summaries on demand (never pre-caches all 518 summaries).
+ * FahamCeramah Service Worker — Full Installable PWA with Auto-Update
+ * - Caches app shell & icons for offline access.
+ * - Uses network-first with HTTP revalidation (cache: 'no-cache') for HTML & JSON data
+ *   so new lectures, collections, and updates appear automatically whenever online.
+ * - Caches previously visited lecture summaries on demand for offline reading.
  */
-const CACHE_VERSION = 'fahamceramah-v20261215a';
+const CACHE_VERSION = 'fahamceramah-v20261215b';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './ceramah.html',
   './dalil.html',
   './manifest.json',
+  './icons/icon.svg',
+  './icons/icon-192.png',
   './css/main.css?v=20261212c',
   './css/accessibility.css?v=20261203f',
   './css/responsive.css?v=20261203f',
-  './js/preferences.js?v=20261203f',
+  './js/preferences.js?v=20261215b',
   './js/collections.js?v=20261215a',
   './js/learning.js?v=20261203f',
   './js/integrity.js?v=20261203f',
-  './js/search.js?v=20261203f',
-  './js/api.js?v=20261204a',
-  './js/app.js?v=20261203f',
+  './js/search.js?v=20261215b',
+  './js/api.js?v=20261215b',
+  './js/app.js?v=20261215b',
   './js/ceramah.js?v=20261204a',
-  './js/dalil.js?v=20261203f'
+  './js/dalil.js?v=20261215b'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(SHELL_ASSETS)).catch(() => {})
+    caches.open(CACHE_VERSION).then((cache) =>
+      Promise.all(
+        SHELL_ASSETS.map((asset) =>
+          fetch(new Request(asset, { cache: 'reload' }))
+            .then((res) => (res && res.ok ? cache.put(asset, res) : null))
+            .catch(() => null)
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -45,6 +56,12 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -58,10 +75,10 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.json');
 
   if (isDataOrDoc) {
-    // Network-first so updated religious content is always fresh when online,
-    // with automatic offline fallback to previously cached page/lecture.
+    // Network-first with ETag/Last-Modified revalidation so new content is always
+    // delivered automatically when online, with seamless offline fallback.
     event.respondWith(
-      fetch(req)
+      fetch(new Request(req, { cache: 'no-cache' }))
         .then((networkRes) => {
           if (networkRes && networkRes.ok) {
             const copy = networkRes.clone();
@@ -74,10 +91,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for static CSS/JS assets
+  // Stale-while-revalidate for static CSS/JS/icon assets
   event.respondWith(
     caches.match(req).then((cached) => {
-      const fetchPromise = fetch(req)
+      const fetchPromise = fetch(new Request(req, { cache: 'no-cache' }))
         .then((networkRes) => {
           if (networkRes && networkRes.ok) {
             const copy = networkRes.clone();

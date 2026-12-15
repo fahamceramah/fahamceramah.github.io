@@ -7,7 +7,7 @@ const API = {
   async getVideos() {
     // 1. Try static data (GitHub Pages)
     try {
-      const res = await fetch('data/videos.json?v=20261202f');
+      const res = await fetch('data/videos.json', { cache: 'no-cache' });
       if (res.ok) {
         const videos = await res.json();
         this._cachedVideos = videos;
@@ -82,7 +82,7 @@ const API = {
 
   async getStats() {
     try {
-      const res = await fetch('data/stats.json?v=20261202f');
+      const res = await fetch('data/stats.json', { cache: 'no-cache' });
       if (res.ok) return await res.json();
     } catch (e) {}
 

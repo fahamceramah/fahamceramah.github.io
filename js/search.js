@@ -50,7 +50,7 @@
 
     indexPromise = (async () => {
       try {
-        const res = await fetch('data/search_index.json?v=20261203c');
+        const res = await fetch('data/search_index.json', { cache: 'no-cache' });
         if (res.ok) {
           const data = await res.json();
           const map = new Map();

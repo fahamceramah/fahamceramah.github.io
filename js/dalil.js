@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   syncTypeButtons();
 
   try {
-    const res = await fetch('data/dalil_index.json?v=20261203f');
+    const res = await fetch('data/dalil_index.json', { cache: 'no-cache' });
     if (res.ok) {
       dalilData = await res.json();
       if (countQuranEl) countQuranEl.textContent = dalilData.quran_count || dalilData.quran.length;

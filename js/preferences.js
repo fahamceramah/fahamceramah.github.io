@@ -274,6 +274,154 @@
     });
   }
 
+  function initPWA() {
+    const isSecureContext =
+      window.location.protocol === 'https:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+
+    let isReloading = false;
+    let lastContentCheck = 0;
+    let knownContentSignature = null;
+
+    function triggerAutoReload(reason) {
+      if (isReloading) return;
+      isReloading = true;
+      announce(reason || 'Kandungan baharu tersedia. Mengemas kini halaman...');
+      window.setTimeout(() => {
+        window.location.reload();
+      }, 150);
+    }
+
+    async function fetchContentSignature() {
+      try {
+        const res = await fetch('data/stats.json', { cache: 'no-store' });
+        if (!res.ok) return null;
+        const s = await res.json();
+        return `${s.total_videos || 0}:${s.total_topics || 0}:${s.total_hadith_references || 0}`;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function checkForNewContent(force) {
+      if (!navigator.onLine) return;
+      const now = Date.now();
+      if (!force && now - lastContentCheck < 60000) return;
+      lastContentCheck = now;
+
+      const sig = await fetchContentSignature();
+      if (!sig) return;
+      if (knownContentSignature === null) {
+        knownContentSignature = sig;
+        return;
+      }
+      if (sig !== knownContentSignature) {
+        knownContentSignature = sig;
+        triggerAutoReload('Kandungan kuliah baharu tersedia. Mengemas kini aplikasi...');
+      }
+    }
+
+    // Record initial content version shortly after load
+    window.setTimeout(() => { checkForNewContent(true); }, 1500);
+
+    if ('serviceWorker' in navigator && isSecureContext) {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let swRegistration = null;
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (hadController) {
+          triggerAutoReload('Versi baharu FahamCeramah sedia. Mengemas kini...');
+        }
+      });
+
+      navigator.serviceWorker
+        .register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          swRegistration = reg;
+          reg.addEventListener('updatefound', () => {
+            const installing = reg.installing;
+            if (!installing) return;
+            installing.addEventListener('statechange', () => {
+              if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+                installing.postMessage({ type: 'SKIP_WAITING' });
+              }
+            });
+          });
+        })
+        .catch(() => {});
+
+      const checkUpdates = () => {
+        if (swRegistration) {
+          swRegistration.update().catch(() => {});
+        }
+        checkForNewContent(false);
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          checkUpdates();
+        }
+      });
+
+      window.addEventListener('online', () => {
+        if (swRegistration) {
+          swRegistration.update().catch(() => {});
+        }
+        checkForNewContent(true);
+      });
+    }
+
+    // Optional one-tap "Pasang" (Install App) button when browser fires beforeinstallprompt
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+    if (isStandalone) return;
+
+    let deferredPrompt = null;
+    let installBtn = null;
+
+    function ensureInstallButton() {
+      if (installBtn) {
+        installBtn.hidden = false;
+        return;
+      }
+      const settingsBtn = document.getElementById('btn-a11y-settings');
+      if (!settingsBtn || !settingsBtn.parentNode) return;
+
+      installBtn = document.createElement('button');
+      installBtn.type = 'button';
+      installBtn.id = 'btn-pwa-install';
+      installBtn.className = 'theme-toggle-btn';
+      installBtn.setAttribute('aria-label', 'Pasang aplikasi FahamCeramah pada peranti anda');
+      installBtn.innerHTML = '<span aria-hidden="true">📲</span><span class="hide-on-xs">Pasang</span>';
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        try {
+          const choice = await deferredPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            installBtn.hidden = true;
+          }
+        } catch (e) {}
+        deferredPrompt = null;
+      });
+      settingsBtn.parentNode.insertBefore(installBtn, settingsBtn);
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      ensureInstallButton();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      if (installBtn) installBtn.hidden = true;
+      announce('Aplikasi FahamCeramah berjaya dipasang.');
+    });
+  }
+
   // Apply immediately when script executes to prevent flash of unstyled theme
   applyState(getState());
 
@@ -281,10 +429,7 @@
     applyState(getState());
     bindHeaderDarkToggle();
     bindSettingsDialog();
-
-    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
+    initPWA();
   });
 
   global.FahamPrefs = {

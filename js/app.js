@@ -743,7 +743,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   async function renderPathways() {
     if (!pathwaysGrid) return;
     try {
-      const res = await fetch('data/pathways.json?v=20261203f');
+      const res = await fetch('data/pathways.json', { cache: 'no-cache' });
       if (!res.ok) return;
       const data = await res.json();
       const pathways = data.pathways || [];

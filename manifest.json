@@ -1,12 +1,49 @@
 {
+  "id": "./",
   "name": "FahamCeramah — Jalan Menuju Syurga",
   "short_name": "FahamCeramah",
-  "description": "Perpustakaan ringkasan kuliah tafsir dan hadis Bahasa Melayu yang tersusun, boleh dicari dan mesra akses.",
+  "description": "Perpustakaan ringkasan kuliah tafsir, hadis, akidah, zikir dan fiqh Bahasa Melayu yang tersusun, boleh dicari dan mesra akses.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#fcfbf9",
   "theme_color": "#065f46",
-  "lang": "ms"
+  "lang": "ms",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Terokai Dalil",
+      "short_name": "Dalil",
+      "description": "Cari ayat Al-Quran dan Hadis merentas semua koleksi kuliah",
+      "url": "./dalil.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }
