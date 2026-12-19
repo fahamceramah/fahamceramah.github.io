@@ -198,7 +198,6 @@ def download_audio(vid: str, audio_dir: Path) -> Optional[Path]:
 
     cmd = [
         str(ROOT_DIR / "venv" / "bin" / "yt-dlp"),
-        "--no-check-certificates",
         "--no-warnings",
         "-f", "139/ba[ext=m4a]/ba",
         "-o", str(audio_dir / f"{vid}.%(ext)s"),

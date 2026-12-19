@@ -9,7 +9,6 @@ from backend.app.config import config
 from backend.app.database.db import get_all_videos, get_video_by_id, search_videos, get_connection
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
-FRONTEND_DIR = BASE_DIR / "frontend"
 
 app = FastAPI(
     title="FahamCeramah API",
@@ -32,6 +31,17 @@ async def add_security_headers(request: Request, call_next):
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault(
+        "Permissions-Policy",
+        "geolocation=(), microphone=(), camera=(), payment=(), usb=()",
+    )
+    response.headers.setdefault(
+        "Content-Security-Policy",
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; "
+        "frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'; "
+        "object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; frame-ancestors 'self'",
+    )
     return response
 
 # API Endpoints
@@ -121,29 +131,31 @@ def export_markdown(video_id: str):
     return md
 
 @app.get("/api/search")
-def search(q: str = Query(..., min_length=2)):
+def search(q: str = Query(..., min_length=2, max_length=120)):
     results = search_videos(q)
     return {"status": "success", "query": q, "count": len(results), "results": results}
 
 @app.get("/api/stats")
 def get_stats():
     conn = get_connection()
-    c = conn.cursor()
-    c.execute("SELECT COUNT(*), SUM(duration_sec) FROM videos")
-    row = c.fetchone()
-    total_videos = row[0] or 0
-    total_seconds = row[1] or 0
+    try:
+        c = conn.cursor()
+        c.execute("SELECT COUNT(*), SUM(duration_sec) FROM videos")
+        row = c.fetchone()
+        total_videos = row[0] or 0
+        total_seconds = row[1] or 0
 
-    c.execute("SELECT references_json, topics_json FROM videos")
-    rows = c.fetchall()
-    total_hadith = 0
-    total_topics = 0
-    for r in rows:
-        if r["references_json"]:
-            total_hadith += len(json.loads(r["references_json"]))
-        if r["topics_json"]:
-            total_topics += len(json.loads(r["topics_json"]))
-    conn.close()
+        c.execute("SELECT references_json, topics_json FROM videos")
+        rows = c.fetchall()
+        total_hadith = 0
+        total_topics = 0
+        for r in rows:
+            if r["references_json"]:
+                total_hadith += len(json.loads(r["references_json"]))
+            if r["topics_json"]:
+                total_topics += len(json.loads(r["topics_json"]))
+    finally:
+        conn.close()
 
     return {
         "total_videos": total_videos,

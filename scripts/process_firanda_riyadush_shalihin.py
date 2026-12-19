@@ -225,7 +225,6 @@ def fetch_youtube_metadata_humanlike(vid: str, entry_fallback: dict) -> dict:
     ua = random.choice(USER_AGENTS)
     cmd = [
         str(ROOT_DIR / "venv" / "bin" / "yt-dlp"),
-        "--no-check-certificates",
         "-j",
         "--skip-download",
         "--no-warnings",

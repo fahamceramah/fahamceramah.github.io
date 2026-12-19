@@ -1,5 +1,6 @@
 import sqlite3
 import json
+import re
 from pathlib import Path
 from typing import List, Optional, Dict, Any
 
@@ -125,96 +126,113 @@ def save_video(video_data: Dict[str, Any], transcript_text: Optional[str] = None
 
 def get_all_videos() -> List[Dict[str, Any]]:
     conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute("""
-    SELECT video_id, series_no, title, short_title, speaker, series_name, book_section,
-           youtube_url, duration_sec, date_recorded, summary_short,
-           key_takeaways_json, (transcript_text IS NOT NULL) AS has_transcript
-    FROM videos
-    ORDER BY series_no ASC
-    """)
-    rows = cursor.fetchall()
-    results = []
-    for r in rows:
-        results.append({
-            "video_id": r["video_id"],
-            "series_no": r["series_no"],
-            "title": r["title"],
-            "short_title": r["short_title"],
-            "speaker": r["speaker"],
-            "series_name": r["series_name"],
-            "book_section": r["book_section"],
-            "youtube_url": r["youtube_url"],
-            "duration_sec": r["duration_sec"],
-            "date_recorded": r["date_recorded"],
-            "summary_short": r["summary_short"],
-            "key_takeaways": json.loads(r["key_takeaways_json"]) if r["key_takeaways_json"] else [],
-            "has_transcript": bool(r["has_transcript"])
-        })
-    conn.close()
-    return results
+    try:
+        cursor = conn.cursor()
+        cursor.execute("""
+        SELECT video_id, series_no, title, short_title, speaker, series_name, book_section,
+               youtube_url, duration_sec, date_recorded, summary_short,
+               key_takeaways_json, (transcript_text IS NOT NULL) AS has_transcript
+        FROM videos
+        ORDER BY series_no ASC
+        """)
+        rows = cursor.fetchall()
+        results = []
+        for r in rows:
+            results.append({
+                "video_id": r["video_id"],
+                "series_no": r["series_no"],
+                "title": r["title"],
+                "short_title": r["short_title"],
+                "speaker": r["speaker"],
+                "series_name": r["series_name"],
+                "book_section": r["book_section"],
+                "youtube_url": r["youtube_url"],
+                "duration_sec": r["duration_sec"],
+                "date_recorded": r["date_recorded"],
+                "summary_short": r["summary_short"],
+                "key_takeaways": json.loads(r["key_takeaways_json"]) if r["key_takeaways_json"] else [],
+                "has_transcript": bool(r["has_transcript"])
+            })
+        return results
+    finally:
+        conn.close()
 
 def get_video_by_id(video_id: str) -> Optional[Dict[str, Any]]:
     conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute("""
-    SELECT * FROM videos WHERE video_id = ?
-    """, (video_id,))
-    row = cursor.fetchone()
-    if not row:
-        conn.close()
-        return None
+    try:
+        cursor = conn.cursor()
+        cursor.execute("""
+        SELECT * FROM videos WHERE video_id = ?
+        """, (video_id,))
+        row = cursor.fetchone()
+        if not row:
+            return None
 
-    data = {
-        "video_id": row["video_id"],
-        "series_no": row["series_no"],
-        "title": row["title"],
-        "short_title": row["short_title"],
-        "speaker": row["speaker"],
-        "series_name": row["series_name"],
-        "book_section": row["book_section"],
-        "youtube_url": row["youtube_url"],
-        "duration_sec": row["duration_sec"],
-        "date_recorded": row["date_recorded"],
-        "summary": {
-            "short": row["summary_short"],
-            "detailed": row["summary_detailed"],
-            "key_takeaways": json.loads(row["key_takeaways_json"]) if row["key_takeaways_json"] else []
-        },
-        "topics": json.loads(row["topics_json"]) if row["topics_json"] else [],
-        "religious_references": json.loads(row["references_json"]) if row["references_json"] else [],
-        "terminology": json.loads(row["terminology_json"]) if row["terminology_json"] else [],
-        "faq": json.loads(row["faq_json"]) if row["faq_json"] else [],
-        "has_full_transcript": bool(row["transcript_text"]),
-        "transcript_text": row["transcript_text"],
-        "transcript_segments": json.loads(row["transcript_segments_json"]) if row["transcript_segments_json"] else []
-    }
-    conn.close()
-    return data
+        return {
+            "video_id": row["video_id"],
+            "series_no": row["series_no"],
+            "title": row["title"],
+            "short_title": row["short_title"],
+            "speaker": row["speaker"],
+            "series_name": row["series_name"],
+            "book_section": row["book_section"],
+            "youtube_url": row["youtube_url"],
+            "duration_sec": row["duration_sec"],
+            "date_recorded": row["date_recorded"],
+            "summary": {
+                "short": row["summary_short"],
+                "detailed": row["summary_detailed"],
+                "key_takeaways": json.loads(row["key_takeaways_json"]) if row["key_takeaways_json"] else []
+            },
+            "topics": json.loads(row["topics_json"]) if row["topics_json"] else [],
+            "religious_references": json.loads(row["references_json"]) if row["references_json"] else [],
+            "terminology": json.loads(row["terminology_json"]) if row["terminology_json"] else [],
+            "faq": json.loads(row["faq_json"]) if row["faq_json"] else [],
+            "has_full_transcript": bool(row["transcript_text"]),
+            "transcript_text": row["transcript_text"],
+            "transcript_segments": json.loads(row["transcript_segments_json"]) if row["transcript_segments_json"] else []
+        }
+    finally:
+        conn.close()
+
+def _build_safe_fts_query(query: str) -> str:
+    tokens = re.findall(r"[\w\u0600-\u06FF]+", query)
+    if not tokens:
+        return ""
+    return " ".join(f'"{t}"' for t in tokens[:12])
+
+def _escape_like(value: str) -> str:
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 def search_videos(query: str) -> List[Dict[str, Any]]:
     conn = get_connection()
-    cursor = conn.cursor()
     try:
-        cursor.execute("""
-        SELECT v.video_id, v.series_no, v.title, v.short_title, v.summary_short, v.duration_sec
-        FROM videos_fts f
-        JOIN videos v ON f.video_id = v.video_id
-        WHERE videos_fts MATCH ?
-        ORDER BY rank
-        LIMIT 20
-        """, (query,))
-        rows = cursor.fetchall()
-        results = [dict(r) for r in rows]
-    except sqlite3.OperationalError:
+        cursor = conn.cursor()
+        fts_query = _build_safe_fts_query(query)
+        if fts_query:
+            try:
+                cursor.execute("""
+                SELECT v.video_id, v.series_no, v.title, v.short_title, v.summary_short, v.duration_sec
+                FROM videos_fts f
+                JOIN videos v ON f.video_id = v.video_id
+                WHERE videos_fts MATCH ?
+                ORDER BY rank
+                LIMIT 20
+                """, (fts_query,))
+                rows = cursor.fetchall()
+                return [dict(r) for r in rows]
+            except sqlite3.OperationalError:
+                pass
+
+        escaped = f"%{_escape_like(query)}%"
         cursor.execute("""
         SELECT video_id, series_no, title, short_title, summary_short, duration_sec
         FROM videos
-        WHERE title LIKE ? OR summary_short LIKE ? OR summary_detailed LIKE ?
+        WHERE title LIKE ? ESCAPE '\\' OR summary_short LIKE ? ESCAPE '\\' OR summary_detailed LIKE ? ESCAPE '\\'
         ORDER BY series_no ASC
         LIMIT 20
-        """, (f"%{query}%", f"%{query}%", f"%{query}%"))
+        """, (escaped, escaped, escaped))
         rows = cursor.fetchall()
-        results = [dict(r) for r in rows]
-    conn.close()
-    return results
+        return [dict(r) for r in rows]
+    finally:
+        conn.close()

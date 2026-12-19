@@ -70,6 +70,12 @@
       .replace(/'/g, '&#39;');
   }
 
+  function safeExternalUrl(url) {
+    const raw = String(url || '').trim();
+    if (/^https?:\/\//i.test(raw)) return raw;
+    return '';
+  }
+
   /**
    * Conservatively parses Surah name, Surah number, and Ayah number ONLY if explicitly present.
    * Never invents missing Surah or Ayah numbers.
@@ -193,6 +199,8 @@
       ? 'Kebenaran penerbitan didokumenkan'
       : 'Sumber kuliah awam — semakan kebenaran hak cipta dalam proses';
 
+    const safeSourceUrl = safeExternalUrl(meta.source_url);
+
     return `
       <aside class="integrity-card" aria-label="Maklumat Sumber dan Integriti Kandungan">
         <div class="integrity-card-top">
@@ -240,7 +248,7 @@
           ${renderOriginTag('editorial_note')}
           <span>
             FahamCeramah ialah bahan rujukan pendidikan, <strong>bukan platform fatwa</strong>.
-            ${meta.source_url ? `Sila rujuk <a href="${escapeHtml(meta.source_url)}" target="_blank" rel="noopener noreferrer">rakaman kuliah asal ↗</a> untuk konteks penuh penyampaian penceramah.` : ''}
+            ${safeSourceUrl ? `Sila rujuk <a href="${escapeHtml(safeSourceUrl)}" target="_blank" rel="noopener noreferrer">rakaman kuliah asal ↗</a> untuk konteks penuh penyampaian penceramah.` : ''}
           </span>
         </div>
       </aside>

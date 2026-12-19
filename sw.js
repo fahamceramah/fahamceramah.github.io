@@ -5,7 +5,7 @@
  *   so new lectures, collections, and updates appear automatically whenever online.
  * - Caches previously visited lecture summaries on demand for offline reading.
  */
-const CACHE_VERSION = 'fahamceramah-v20261215c';
+const CACHE_VERSION = 'fahamceramah-v20261219a';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ const SHELL_ASSETS = [
   './js/preferences.js?v=20261215b',
   './js/collections.js?v=20261215c',
   './js/learning.js?v=20261203f',
-  './js/integrity.js?v=20261203f',
+  './js/integrity.js?v=20261219a',
   './js/search.js?v=20261215b',
   './js/api.js?v=20261215b',
   './js/app.js?v=20261215b',
